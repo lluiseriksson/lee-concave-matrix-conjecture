@@ -1,0 +1,784 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Resolution of Eun-Young Lee's Concave Matrix Inequality Conjecture for All Dimensions and Summands},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\M}{M_n(\C)}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\diag}{diag}
+
+\title{\textbf{Exact Resolution of Eun-Young Lee's Concave Matrix Inequality Conjecture for All Dimensions and Summands}}
+\author{Lluis Eriksson}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve in full generality the conjecture of Eun-Young Lee (posed in 2010, published in \emph{Operators and Matrices} in 2012, and featured as Problem~1, Eq.~(Fc), in the 2012 survey of Audenaert and Kittaneh) on Frobenius-norm subadditivity for nonnegative concave functions of non-normal matrix sums, and establish its sharp simultaneous extension to arbitrary numbers of summands $m \ge 1$ and arbitrary dimensions $n \ge 1$. Specifically, for every $n \ge 1$, every $m \ge 1$, every tuple $A_1, \dots, A_m \in \M$, and every nonnegative concave function $f : [0,\infty) \to [0,\infty)$, we prove that
+\[
+\left\| f\!\left(\left|\sum_{k=1}^m A_k\right|\right) \right\|_2
+\;\le\;
+\sqrt{\frac{1 + \sqrt{\min(m, n)}}{2}}
+\left\| \sum_{k=1}^m f(|A_k|) \right\|_2.
+\]
+The constant $\sqrt{(1 + \sqrt{\min(m,n)})/2}$ is sharp for every pair $(m, n) \in \N^2$, even when all summands are nonzero, and strictly improves the linear $m$-summand constant $\sqrt{(1+\sqrt{m})/2}$ whenever $m > n$, yielding an $m$-uniform inequality for convergent matrix series in $\M$. Our proof combines an elementary single-integral representation of $h(s) = f(\sqrt{s})^2$ with a Cauchy-Schwarz reduction to the canonical kink function $f_1(t) = \min(t, 1)$, followed by two coordinate-free truncation arguments (one summand-sharp, one dimension-sharp) that close via exact algebraic sum-of-squares identities. We further establish a complete equality characterization for all $m, n \ge 2$ and all nonnegative concave $f$: equality holds if and only if $f$ is strictly linear on the spectral range and the tuple is a linear extremal, with rank-one rigidity whenever $m \ge n$. Consequently, for every nonlinear nonnegative concave $f$ with $f(0) = 0 < f'_+(0) < \infty$ or $f'_\infty > 0$, the sharp constant is strictly unattained. Finally, for power functions $f_\alpha(t) = t^\alpha$ in Schatten $p$-norms ($p \ge 1$), we prove the exact unit-constant regime $\alpha p \le 1$ and show that $c_p(t^\alpha, m, n) > 1$ strictly whenever $p > 1$ and $\alpha \in (2/(p+1), 1]$, supported by exact zero-float rational-interval certificates, 100-digit arbitrary-precision checks, and an \texttt{Init}-only Lean~4.36.0 formalization.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Let $\M$ denote the space of $n \times n$ complex matrices equipped with the modulus $|A| = (A^* A)^{1/2}$, the Frobenius (Hilbert-Schmidt) norm $\|A\|_2 = (\Tr |A|^2)^{1/2}$, the operator norm $\|A\|_\infty$, and the Schatten $p$-norms $\|A\|_p = (\Tr |A|^p)^{1/p}$ for $1 \le p < \infty$. For any nonnegative concave function $f : [0,\infty) \to [0,\infty)$, Bourin~\cite{Bourin2009} established that
+\begin{equation}\label{eq:bourin-normal}
+\|f(|A + B|)\| \;\le\; \|f(|A|) + f(|B|)\|
+\end{equation}
+holds for every unitarily invariant norm $\|\cdot\|$ whenever $A, B \in \M$ are \emph{normal}. For general non-normal matrices, however, \eqref{eq:bourin-normal} fails already for the identity function $f(t) = t$ and $2 \times 2$ rank-one matrices.
+
+In her work on operator absolute-value subadditivity~\cite{Lee2012} (circulated in 2010 and featured as Problem~1, Eq.~(Fc), in the survey of Audenaert and Kittaneh~\cite{AudenaertKittaneh2012}), Eun-Young Lee proved that for every unitarily invariant norm, all $n \ge 1$, all $A, B \in \M$, and all nonnegative concave functions $f : [0,\infty) \to [0,\infty)$,
+\begin{equation}\label{eq:lee-sqrt2}
+\|f(|A + B|)\| \;\le\; \sqrt{2}\,\|f(|A|) + f(|B|)\|,
+\end{equation}
+where the constant $\sqrt{2}$ is sharp for the operator norm. In the same paper, Lee conjectured that the sharp Frobenius constant for \emph{all} nonnegative concave functions $f : [0,\infty) \to [0,\infty)$ is
+\begin{equation}\label{eq:lee-conjecture}
+\|f(|A + B|)\|_2 \;\le\; \sqrt{\frac{1 + \sqrt{2}}{2}}\,\|f(|A|) + f(|B|)\|_2.
+\end{equation}
+Over a decade later, J.~Lin and L.~Zhang~\cite{LinZhang2022} proved the \emph{linear} special case $f(t) = t$ of~\eqref{eq:lee-conjecture} using matrix angle inequalities; T.~Zhang~\cite{Zhang2025} gave a streamlined Cauchy-Schwarz proof of the linear case $f(t) = t$; and Q.~Tang and S.~Zhang~\cite{TangZhang2025} extended the linear case $f(t) = t$ to $m$ summands with constant $\sqrt{(1 + \sqrt{m})/2}$. Until now, Lee's original conjecture~\eqref{eq:lee-conjecture} for general nonnegative concave functions $f$ has remained open.
+
+In this paper, we resolve Lee's conjecture completely for all dimensions $n \ge 1$, all numbers of summands $m \ge 1$, and all nonnegative concave functions $f : [0,\infty) \to [0,\infty)$, including discontinuous concave functions with a jump at $t = 0$. Moreover, we discover that the true sharp constant depends symmetrically on $\min(m, n)$ rather than on $m$ alone.
+
+\begin{theorem}[Double-Sharp Universal Concave Subadditivity]\label{thm:main}
+Let $n \ge 1$ and $m \ge 1$ be integers, let $A_1, \dots, A_m \in \M$, and let $f : [0,\infty) \to [0,\infty)$ be any nonnegative concave function. Then
+\begin{equation}\label{eq:main}
+\left\| f\!\left(\left|\sum_{k=1}^m A_k\right|\right) \right\|_2
+\;\le\;
+\sqrt{\frac{1 + \sqrt{\min(m, n)}}{2}}
+\left\| \sum_{k=1}^m f(|A_k|) \right\|_2.
+\end{equation}
+For every pair $(m, n) \in \N^2$, the constant $c_2(m, n) := \sqrt{(1 + \sqrt{\min(m, n)})/2}$ is sharp, even when all $m$ summands $A_1, \dots, A_m$ are required to be nonzero.
+\end{theorem}
+
+Setting $m = 2$ in Theorem~\ref{thm:main} immediately proves Eun-Young Lee's conjecture~\eqref{eq:lee-conjecture} (Audenaert and Kittaneh~\cite{AudenaertKittaneh2012}, Problem~1) in full generality for all $n \ge 1$ and all nonnegative concave $f$. Setting $m > n$ strictly improves the linear constant $\sqrt{(1+\sqrt{m})/2}$ of~\cite{TangZhang2025} to the dimension-sharp constant $\sqrt{(1+\sqrt{n})/2}$, which is independent of $m$. Passing to partial sums yields a series corollary.
+
+\begin{corollary}[Uniform Bound for Convergent Matrix Series]\label{cor:series}
+Let $n \ge 1$, let $f : [0,\infty) \to [0,\infty)$ be nonnegative and concave, and let $(A_k)_{k=1}^\infty \subset \M$ satisfy $\sum_{k=1}^\infty \|A_k\|_2 < \infty$ and $\sum_{k=1}^\infty \|f(|A_k|)\|_2 < \infty$. Then
+\[
+\left\| f\!\left(\left|\sum_{k=1}^\infty A_k\right|\right) \right\|_2
+\;\le\;
+\sqrt{\frac{1 + \sqrt{n}}{2}}
+\left\| \sum_{k=1}^\infty f(|A_k|) \right\|_2.
+\]
+\end{corollary}
+
+Our proof structure also yields a complete characterization of all equality cases of~\eqref{eq:main} across all concave functions and all pairs $(m, n)$ with $m, n \ge 2$.
+
+\begin{theorem}[Complete Equality Characterization]\label{thm:equality}
+Let $m \ge 2$, $n \ge 2$, and $d := \min(m, n) \ge 2$. Let $f : [0,\infty) \to [0,\infty)$ be nonnegative and concave with $f \not\equiv 0$, and let $(A_1, \dots, A_m) \in \M^m$ be not all zero. Set
+\[
+M_{\max} := \max\left\{\left\|\sum_{k=1}^m A_k\right\|_\infty,\; \max_{1 \le k \le m} \|A_k\|_\infty\right\} > 0.
+\]
+Then equality holds in~\eqref{eq:main} if and only if both of the following conditions hold:
+\begin{enumerate}
+\item[(i)] There exists $c > 0$ such that $f(t) = c t$ for all $t \in [0, M_{\max}]$.
+\item[(ii)] The tuple $(A_1, \dots, A_m)$ attains linear equality $\|\sum_{k=1}^m A_k\|_2^2 = \frac{1+\sqrt{d}}{2}\|\sum_{k=1}^m |A_k|\|_2^2$, which is characterized explicitly as follows:
+\begin{itemize}
+\item When $m \le n$: there exists $\alpha > 0$ such that $\|A_k\|_2 = \alpha$ for all $k$, and for every $j \ne k$,
+\[
+\Tr(|A_j||A_k|) = \frac{\alpha^2}{(\sqrt{m}+1)^2},
+\qquad
+\operatorname{Re}\Tr(A_j^* A_k) = \frac{\alpha^2}{\sqrt{m}+1}
+\]
+(which in particular implies $|A_1^*| = \dots = |A_m^*|$).
+\item When $m \ge n$: every nonzero $A_k$ has rank $1$ and shares a common left singular vector $u \in \C^n$ ($\|u\| = 1$), so $A_k = |u\rangle\langle v_k|$ for vectors $v_k \in \C^n$, and there exist a unit vector $w \in \C^n$ and $\mu_1 > 0$ such that for every nonzero $v_k$ one has $\langle w, v_k \rangle = n^{-1/4}\|v_k\|$ (a fixed positive phase and cone angle $\arccos(n^{-1/4})$) and
+\[
+\sum_{k: v_k \ne 0} \frac{|v_k\rangle\langle v_k|}{\|v_k\|}
+\;=\;
+\mu_1 |w\rangle\langle w| + \frac{\mu_1}{1 + \sqrt{n}}\,(I_n - |w\rangle\langle w|).
+\]
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+Note that when $m = n$, both characterizations in Theorem~\ref{thm:equality}(ii) apply simultaneously, enforcing rank-one rigidity on all summands, whereas when $m < n$ higher-rank extremals exist (for instance, direct sums of $2 \times 2$ rank-one extremals when $m = 2$ and $n \ge 4$). Combining Theorem~\ref{thm:main} and Theorem~\ref{thm:equality} reveals an unattained-sharpness phenomenon for nonlinear concave functions.
+
+\begin{corollary}[Unattained Sharpness for Nonlinear Concave Functions]\label{cor:unattained}
+Let $m, n \ge 2$ and let $f : [0,\infty) \to [0,\infty)$ be concave and not globally linear on $[0,\infty)$. Suppose that either $f(0) = 0$ and $0 < f'_+(0) < \infty$ (for example, $f(t) = \min(t, a)$, $\log(1+t)$, $t/(1+t)$, $1 - e^{-t}$, or $\arctan t$), or $f'_\infty := \lim_{t \to \infty} f(t)/t > 0$ (for example, $f(t) = a + b t$ with $a, b > 0$). Then
+\[
+\sup_{(A_1, \dots, A_m) \ne 0}
+\frac{\left\| f\!\left(\left|\sum_{k=1}^m A_k\right|\right) \right\|_2}{\left\| \sum_{k=1}^m f(|A_k|) \right\|_2}
+\;=\;
+\sqrt{\frac{1 + \sqrt{\min(m, n)}}{2}},
+\]
+and this supremum is strictly unattained whenever $f$ is not linear on $[0, \delta]$ for any $\delta > 0$ (or whenever $f(0) > 0$).
+\end{corollary}
+
+Finally, when $f(0) = 0$ and $f'_+(0) = \infty$, as in the power functions $f_\alpha(t) = t^\alpha$ with $\alpha \in (0, 1)$, the sharp constant can drop strictly below $c_2(m, n)$ and even equal $1$. For any $p \in [1,\infty)$, $\alpha \in (0, 1]$, and $m, n \ge 2$, define
+\[
+c_p(t^\alpha, m, n)
+\;:=\;
+\sup_{(A_1, \dots, A_m) \ne 0}
+\frac{\left\|\left|\sum_{k=1}^m A_k\right|^\alpha\right\|_p}{\left\|\sum_{k=1}^m |A_k|^\alpha\right\|_p}.
+\]
+We establish the following phase transition across all Schatten $p$-norms.
+
+\begin{theorem}[Power-Function Phase Transition in Schatten $p$-Norms]\label{thm:power}
+Let $p \in [1,\infty)$, $\alpha \in (0, 1]$, $m \ge 2$, and $n \ge 2$.
+\begin{enumerate}
+\item[(a)] \emph{Exact unit-constant regime:} If $\alpha p \le 1$, then $c_p(t^\alpha, m, n) = 1$.
+\item[(b)] \emph{Strict super-unit regime:} If $p > 1$ and $\alpha \in \bigl(\frac{2}{p+1}, 1\bigr]$, then $c_p(t^\alpha, m, n) > 1$ strictly.
+\end{enumerate}
+In particular, for the Frobenius norm ($p = 2$), one has $c_2(t^\alpha, m, n) = 1$ for all $\alpha \in (0, 1/2]$, whereas $1 < c_2(t^\alpha, m, n) \le \sqrt{(1+\sqrt{\min(m,n)})/2}$ for all $\alpha \in (2/3, 1]$, with strict upper inequality whenever $\alpha < 1$ and $f_\alpha$ is evaluated on any nonzero tuple.
+\end{theorem}
+
+\section{Single-Integral Choquet and Cauchy-Schwarz Reduction}
+
+We begin by reducing Theorem~\ref{thm:main} for arbitrary nonnegative concave functions $f : [0,\infty) \to [0,\infty)$ to the single canonical kink function $f_1(t) := \min(t, 1)$. No external Choquet theory is invoked; the entire representation follows from elementary monotonicity and Fubini-Tonelli integration.
+
+\begin{lemma}[Concavity of $h(s) = f(\sqrt{s})^2$]\label{lem:h-concave}
+Let $f : [0,\infty) \to [0,\infty)$ be concave. Then $f$ is nondecreasing on $[0,\infty)$, continuous on $(0,\infty)$, satisfies $0 \le f(0) \le f(0^+) := \lim_{t \downarrow 0} f(t) < \infty$, and the function $h(s) := f(\sqrt{s})^2$ is nonnegative and concave on $[0,\infty)$.
+\end{lemma}
+
+\begin{proof}
+If $f(t_2) < f(t_1)$ for some $0 \le t_1 < t_2$, concavity forces $f(t) \le f(t_1) + \frac{f(t_2)-f(t_1)}{t_2-t_1}(t - t_1) \to -\infty$ as $t \to \infty$, contradicting $f \ge 0$. Hence $f$ is nondecreasing on $[0,\infty)$, and therefore $0 \le f(0) \le f(0^+) \le f(1) < \infty$. Concavity on $(0,\infty)$ implies that $f$ is locally Lipschitz on $(0,\infty)$ and possesses a finite, nonnegative, nonincreasing right derivative $f'_+(t)$ at every $t > 0$.
+
+Consequently, $h(s) = f(\sqrt{s})^2$ is locally Lipschitz on $(0,\infty)$. For any $s > 0$ and $\delta > 0$, setting $t = \sqrt{s}$ and $t_\delta = \sqrt{s+\delta} > t$, we have
+\[
+\frac{h(s+\delta) - h(s)}{\delta}
+\;=\;
+\frac{f(t_\delta)^2 - f(t)^2}{t_\delta^2 - t^2}
+\;=\;
+\frac{f(t_\delta) + f(t)}{t_\delta + t}
+\cdot
+\frac{f(t_\delta) - f(t)}{t_\delta - t}
+\;\xrightarrow{\;\delta \downarrow 0\;}\;
+\frac{f(t)}{t}\,f'_+(t).
+\]
+Thus $h'_+(s) = \frac{f(\sqrt{s})}{\sqrt{s}}\,f'_+(\sqrt{s})$ for every $s > 0$. For $0 < t_1 < t_2$, writing $t_1 = (1 - \frac{t_1}{t_2})\cdot 0 + \frac{t_1}{t_2} t_2$ and using concavity and $f(0) \ge 0$ gives $f(t_1) \ge (1 - \frac{t_1}{t_2})f(0) + \frac{t_1}{t_2} f(t_2) \ge \frac{t_1}{t_2} f(t_2)$, so $t \mapsto f(t)/t$ is nonnegative and nonincreasing on $(0,\infty)$. Since $f'_+$ is also nonnegative and nonincreasing, their product $h'_+$ is nonincreasing on $(0,\infty)$. Because $h$ is locally Lipschitz on $(0,\infty)$, we have $h(s_2) - h(s_1) = \int_{s_1}^{s_2} h'_+(u)\,du$ for all $0 < s_1 < s_2$, which implies that $h$ is concave on $(0,\infty)$.
+
+Finally, for any $s > 0$ and $\theta \in (0, 1)$, letting $\varepsilon \downarrow 0$ in $h((1-\theta)\varepsilon + \theta s) \ge (1-\theta)h(\varepsilon) + \theta h(s)$ and using continuity on $(0,\infty)$ together with $h(0^+) = f(0^+)^2 \ge f(0)^2 = h(0)$ yields $h(\theta s) \ge (1-\theta)h(0^+) + \theta h(s) \ge (1-\theta)h(0) + \theta h(s)$. Hence $h$ is concave on $[0,\infty)$.
+\end{proof}
+
+\begin{lemma}[Explicit Integral Representation]\label{lem:representation}
+Let $f : [0,\infty) \to [0,\infty)$ be concave and $h(s) := f(\sqrt{s})^2$. There exist constants $h(0) \ge 0$, $c_0 := h(0^+) - h(0) \ge 0$, $c_\infty \ge 0$, and a nonnegative Borel measure $\nu$ on $(0,\infty)$ satisfying $\int_{(0,\infty)} \min(1, a^2)\,d\nu(a) < \infty$, such that for every $t \ge 0$,
+\begin{equation}\label{eq:stieltjes}
+f(t)^2 \;=\; h(t^2) \;=\; h(0) + c_0 \mathbf{1}_{t > 0} + c_\infty t^2 + \int_{(0,\infty)} \min(t^2, a^2)\,d\nu(a).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:h-concave}, $g(u) := h'_+(u)$ is nonnegative, nonincreasing, and right-continuous on $(0,\infty)$. Set $c_\infty := \lim_{u \to \infty} g(u) \ge 0$, and let $\mu$ be the unique nonnegative Borel measure on $(0,\infty)$ determined by $\mu((a, b]) = g(a) - g(b)$ for $0 < a < b < \infty$. Then $g(u) = c_\infty + \int_{(u,\infty)} d\mu(v)$ for every $u > 0$. For any $s > 0$, monotone convergence and Fubini-Tonelli give
+\[
+h(s) - h(0^+)
+\;=\;
+\int_0^s g(u)\,du
+\;=\;
+c_\infty s + \int_0^s \int_{(u,\infty)} d\mu(v)\,du
+\;=\;
+c_\infty s + \int_{(0,\infty)} \min(s, v)\,d\mu(v).
+\]
+In particular, taking $s = 1$ yields $\int_{(0,\infty)} \min(1, v)\,d\mu(v) \le h(1) < \infty$. Let $\nu$ be the pushforward of $\mu$ under $v \mapsto \sqrt{v}$ on $(0,\infty)$. Substituting $s = t^2$ gives~\eqref{eq:stieltjes} for all $t > 0$, and at $t = 0$ both sides equal $h(0)$.
+\end{proof}
+
+\begin{proposition}[Cauchy-Schwarz Reduction to $f_1(t) = \min(t, 1)$]\label{prop:reduction}
+Let $m, n \ge 1$ and $C \ge 1$ be constants such that
+\begin{equation}\label{eq:kink-hypothesis}
+\left\| \min\!\left(\left|\sum_{k=1}^m A_k\right|, I_n\right) \right\|_2^2
+\;\le\;
+C \left\| \sum_{k=1}^m \min(|A_k|, I_n) \right\|_2^2
+\end{equation}
+holds for all $A_1, \dots, A_m \in \M$. Then for every nonnegative concave function $f : [0,\infty) \to [0,\infty)$ and all $A_1, \dots, A_m \in \M$,
+\begin{equation}\label{eq:reduction-conclusion}
+\left\| f\!\left(\left|\sum_{k=1}^m A_k\right|\right) \right\|_2^2
+\;\le\;
+C \left\| \sum_{k=1}^m f(|A_k|) \right\|_2^2.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By homogeneity of~\eqref{eq:kink-hypothesis} (replacing $A_k$ by $a^{-1} A_k$ for any $a > 0$), we obtain
+\begin{equation}\label{eq:kink-scaled}
+\left\| \min\!\left(\left|\sum_{k=1}^m A_k\right|, a I_n\right) \right\|_2^2
+\;\le\;
+C \left\| \sum_{k=1}^m \min(|A_k|, a I_n) \right\|_2^2
+\qquad \text{for all } a > 0.
+\end{equation}
+Moreover, letting $a \to \infty$ in~\eqref{eq:kink-scaled} immediately gives the linear inequality
+\begin{equation}\label{eq:linear-from-kink}
+\left\| \sum_{k=1}^m A_k \right\|_2^2
+\;\le\;
+C \left\| \sum_{k=1}^m |A_k| \right\|_2^2.
+\end{equation}
+For the indicator function $\mathbf{1}_{t > 0}$, letting $P_k^{(0)} := \mathbf{1}_{|A_k| > 0}$ be the range projection of $|A_k|$, rank subadditivity and $\Tr(P_j^{(0)} P_k^{(0)}) \ge 0$ yield
+\begin{equation}\label{eq:indicator-bound}
+\left\|\mathbf{1}_{|\sum_{k=1}^m A_k| > 0}\right\|_2^2
+= \rank\!\left(\sum_{k=1}^m A_k\right)
+\le \sum_{k=1}^m \rank(A_k)
+= \sum_{k=1}^m \|P_k^{(0)}\|_2^2
+\le \left\|\sum_{k=1}^m P_k^{(0)}\right\|_2^2.
+\end{equation}
+
+Now apply Lemma~\ref{lem:representation} to $f$. For any two nonnegative scalars $x, y \ge 0$, the Cauchy-Schwarz inequality on the measure space $(\{0, 0^+, \infty\} \sqcup (0,\infty),\; h(0)\delta_0 \oplus c_0 \delta_{0^+} \oplus c_\infty \delta_\infty \oplus \nu)$ gives
+\begin{equation}\label{eq:pointwise-cs}
+h(0) + c_0 \mathbf{1}_{x > 0}\mathbf{1}_{y > 0} + c_\infty x y
++ \int_{(0,\infty)} \min(x, a)\min(y, a)\,d\nu(a)
+\;\le\;
+\sqrt{h(x^2)}\sqrt{h(y^2)}
+\;=\;
+f(x) f(y).
+\end{equation}
+Note that $0 \le \min(x, a)\min(y, a) \le \frac{1}{2}(\min(x^2, a^2) + \min(y^2, a^2))$, so the integral is finite and nonnegative. For each $1 \le j, k \le m$, expand $|A_j| = \sum_{r=1}^n x_{j,r} |u_{j,r}\rangle\langle u_{j,r}|$ and $|A_k| = \sum_{s=1}^n x_{k,s} |u_{k,s}\rangle\langle u_{k,s}|$ spectrally. Multiplying~\eqref{eq:pointwise-cs} at $(x_{j,r}, x_{k,s})$ by the nonnegative weights $|\langle u_{j,r}, u_{k,s}\rangle|^2$ and summing over $r, s \in \{1,\dots,n\}$ yields
+\begin{align*}
+\Tr\bigl(f(|A_j|) f(|A_k|)\bigr)
+\;\ge\;&
+h(0)\,n + c_0 \Tr(P_j^{(0)} P_k^{(0)}) + c_\infty \Tr(|A_j||A_k|) \\
+&+ \int_{(0,\infty)} \Tr\bigl(\min(|A_j|, a I_n)\min(|A_k|, a I_n)\bigr)\,d\nu(a).
+\end{align*}
+Summing over all $1 \le j, k \le m$ and interchanging the finite sum with the integral gives
+\begin{align}\label{eq:rhs-decomp}
+\left\| \sum_{k=1}^m f(|A_k|) \right\|_2^2
+\;\ge\;&
+m^2 h(0)\,n + c_0 \left\|\sum_{k=1}^m P_k^{(0)}\right\|_2^2
++ c_\infty \left\|\sum_{k=1}^m |A_k|\right\|_2^2 \nonumber\\
+&+ \int_{(0,\infty)} \left\|\sum_{k=1}^m \min(|A_k|, a I_n)\right\|_2^2 d\nu(a).
+\end{align}
+On the other hand, applying~\eqref{eq:stieltjes} directly to the singular values of $\sum_{k=1}^m A_k$ gives the exact identity
+\begin{align}\label{eq:lhs-decomp}
+\left\| f\!\left(\left|\sum_{k=1}^m A_k\right|\right) \right\|_2^2
+\;=\;&
+h(0)\,n + c_0 \left\|\mathbf{1}_{|\sum_{k=1}^m A_k| > 0}\right\|_2^2
++ c_\infty \left\|\sum_{k=1}^m A_k\right\|_2^2 \nonumber\\
+&+ \int_{(0,\infty)} \left\|\min\!\left(\left|\sum_{k=1}^m A_k\right|, a I_n\right)\right\|_2^2 d\nu(a).
+\end{align}
+Comparing~\eqref{eq:lhs-decomp} and~\eqref{eq:rhs-decomp} term by term via $h(0)n \le C m^2 h(0)n$, \eqref{eq:indicator-bound} with $1 \le C$, \eqref{eq:linear-from-kink}, and~\eqref{eq:kink-scaled} yields~\eqref{eq:reduction-conclusion}.
+\end{proof}
+
+\section{Proof of the Canonical Kink Inequality and Main Theorem}
+
+We now prove~\eqref{eq:kink-hypothesis} for both $C = \frac{1+\sqrt{m}}{2}$ and $C = \frac{1+\sqrt{n}}{2}$. Both proofs start from the same elementary variational truncation lemma.
+
+Let $A_1, \dots, A_m \in \M$ with polar decompositions $A_k = U_k |A_k|$ ($U_k$ unitary). For each $k \in \{1, \dots, m\}$, set
+\[
+P_k := \min(|A_k|, I_n) \in [0, I_n],
+\qquad
+E_k := \mathbf{1}_{|A_k| > 1},
+\qquad
+\widetilde{P}_k := P_k - E_k.
+\]
+Then $E_k$ is an orthogonal projection satisfying $E_k P_k = P_k E_k = E_k$, and hence $0 \le \widetilde{P}_k \le I_n - E_k \le I_n$ with $E_k \widetilde{P}_k = \widetilde{P}_k E_k = 0$. Define the subspace
+\[
+W := \sum_{k=1}^m \ran(E_k) \subseteq \C^n,
+\qquad
+r := \dim W \in \{0, 1, \dots, n\},
+\qquad
+S := W^\perp,
+\]
+and let $P_W, P_S$ be the orthogonal projections onto $W$ and $S$, so $P_W + P_S = I_n$. Write $P := \sum_{k=1}^m P_k$ and $E := \sum_{k=1}^m E_k$. In the orthogonal decomposition $\C^n = W \oplus S$, denote the block entries of $P_k$ and $\widetilde{P}_k$ by
+\[
+P_k = \begin{pmatrix} G_k & B_k \\ B_k^* & C_k \end{pmatrix},
+\qquad
+\widetilde{P}_k = \begin{pmatrix} \widetilde{G}_k & B_k \\ B_k^* & C_k \end{pmatrix},
+\]
+where $G_k = P_W P_k P_W = E_k + \widetilde{G}_k$, $\widetilde{G}_k = P_W \widetilde{P}_k P_W \ge 0$, $B_k = P_W P_k P_S = P_W \widetilde{P}_k P_S$, and $C_k = P_S P_k P_S = P_S \widetilde{P}_k P_S \ge 0$ (since $E_k \le P_W$ implies $E_k P_S = P_S E_k = 0$). Set $G := \sum_{k=1}^m G_k = E + \sum_{k=1}^m \widetilde{G}_k$, $B := \sum_{k=1}^m B_k$, and $C := \sum_{k=1}^m C_k$. Note that
+\begin{equation}\label{eq:trace-E}
+\Tr(E) \;=\; \sum_{k=1}^m \dim \ran(E_k) \;\ge\; \dim\!\left(\sum_{k=1}^m \ran(E_k)\right) \;=\; r,
+\end{equation}
+and that
+\begin{equation}\label{eq:block-norm}
+\|P\|_2^2 \;=\; \|G\|_2^2 + 2\|B\|_2^2 + \|C\|_2^2 \;\ge\; \|G\|_2^2 + \|C\|_2^2.
+\end{equation}
+
+\begin{lemma}[Variational Truncation Reduction]\label{lem:truncation}
+With the notation above, let $X_k := U_k \widetilde{P}_k P_S$ and $X := \sum_{k=1}^m X_k$. Then
+\begin{equation}\label{eq:truncation}
+\left\| \min\!\left(\left|\sum_{k=1}^m A_k\right|, I_n\right) \right\|_2^2
+\;\le\;
+r + \left\| \sum_{k=1}^m U_k \widetilde{P}_k P_S \right\|_2^2
+\;=\;
+r + \|X\|_2^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For any positive semidefinite matrix $H = \sum_{i=1}^n \mu_i |v_i\rangle\langle v_i|$ ($\mu_i \ge 0$, $\{v_i\}$ orthonormal),
+\begin{align*}
+\Tr(P_W) + \Tr(P_S H P_S)
+&= \sum_{i=1}^n \bigl(\langle v_i, P_W v_i\rangle + \mu_i \langle v_i, P_S v_i\rangle\bigr) \\
+&\ge \sum_{i=1}^n \min(1, \mu_i)\bigl(\langle v_i, P_W v_i\rangle + \langle v_i, P_S v_i\rangle\bigr)
+= \Tr(\min(H, I_n)).
+\end{align*}
+Apply this to $H = |\sum_{k=1}^m A_k|^2$. Split $A_k = U_k P_k + U_k(|A_k| - I_n)_+$. Because $(|A_k| - I_n)_+ = (|A_k| - I_n)_+ E_k$ and $E_k P_S = 0$, we have $U_k(|A_k| - I_n)_+ P_S = 0$. Furthermore, $P_k P_S = (E_k + \widetilde{P}_k) P_S = \widetilde{P}_k P_S$. Hence $(\sum_{k=1}^m A_k) P_S = \sum_{k=1}^m U_k \widetilde{P}_k P_S = X$, so $\Tr(P_S H P_S) = \|X\|_2^2$, giving~\eqref{eq:truncation}.
+\end{proof}
+
+\subsection{Summand-Sharp Bound: \texorpdfstring{$C = (1+\sqrt{m})/2$}{C = (1+sqrt(m))/2}}
+
+\begin{proposition}[Summand-Sharp Kink Inequality]\label{prop:m-bound}
+For all integers $m \ge 2$, $n \ge 1$, and all $A_1, \dots, A_m \in \M$,
+\begin{equation}\label{eq:m-kink}
+\left\| \min\!\left(\left|\sum_{k=1}^m A_k\right|, I_n\right) \right\|_2^2
+\;\le\;
+\frac{1 + \sqrt{m}}{2}
+\left\| \sum_{k=1}^m \min(|A_k|, I_n) \right\|_2^2.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We bound $\|X\|_2^2 = \sum_{k=1}^m \|X_k\|_2^2 + \sum_{j \ne k} \operatorname{Re}\Tr(X_j^* X_k)$ directly. First, for each $k$, $\|X_k\|_2^2 = \|\widetilde{P}_k P_S\|_2^2 = \Tr(P_S \widetilde{P}_k^2 P_S) = \|B_k\|_2^2 + \|C_k\|_2^2$. Second, for each pair $j \ne k$, using $P_S^2 = P_S$ and cyclicity of trace,
+\[
+\Tr(X_j^* X_k)
+\;=\;
+\Tr(P_S \widetilde{P}_j U_j^* U_k \widetilde{P}_k P_S)
+\;=\;
+\Tr\!\Bigl((\widetilde{P}_j^{1/2} U_j^* U_k \widetilde{P}_k^{1/2})(\widetilde{P}_k^{1/2} P_S \widetilde{P}_j^{1/2})\Bigr).
+\]
+By the Hilbert-Schmidt Cauchy-Schwarz inequality,
+\[
+|\Tr(X_j^* X_k)|
+\;\le\;
+\|\widetilde{P}_j^{1/2} U_j^* U_k \widetilde{P}_k^{1/2}\|_2 \cdot \|\widetilde{P}_k^{1/2} P_S \widetilde{P}_j^{1/2}\|_2.
+\]
+Here
+\[
+\|\widetilde{P}_j^{1/2} U_j^* U_k \widetilde{P}_k^{1/2}\|_2^2
+= \Tr\bigl((U_j \widetilde{P}_j U_j^*)(U_k \widetilde{P}_k U_k^*)\bigr)
+\le \|U_j \widetilde{P}_j U_j^*\|_2 \|U_k \widetilde{P}_k U_k^*\|_2
+= \|\widetilde{P}_j\|_2 \|\widetilde{P}_k\|_2,
+\]
+while
+\[
+\|\widetilde{P}_k^{1/2} P_S \widetilde{P}_j^{1/2}\|_2^2
+= \Tr(\widetilde{P}_j^{1/2} P_S \widetilde{P}_k P_S \widetilde{P}_j^{1/2})
+= \Tr\bigl((P_S \widetilde{P}_j P_S)(P_S \widetilde{P}_k P_S)\bigr)
+= \Tr(C_j C_k).
+\]
+Applying AM-GM with $t := (\sqrt{m} + 1)^{-1} > 0$ (so $\frac{(m-1)t}{2} = \frac{\sqrt{m}-1}{2}$ and $\frac{1}{2t} = \frac{\sqrt{m}+1}{2}$),
+\[
+\operatorname{Re}\Tr(X_j^* X_k)
+\;\le\;
+\sqrt{\|\widetilde{P}_j\|_2 \|\widetilde{P}_k\|_2 \Tr(C_j C_k)}
+\;\le\;
+\frac{t}{2}\,\|\widetilde{P}_j\|_2 \|\widetilde{P}_k\|_2 + \frac{1}{2t}\,\Tr(C_j C_k).
+\]
+Summing over all $j \ne k$ and using $(\sum_{k=1}^m \|\widetilde{P}_k\|_2)^2 \le m \sum_{k=1}^m \|\widetilde{P}_k\|_2^2$ gives
+\begin{align*}
+\|X\|_2^2
+\;\le\;&
+\sum_{k=1}^m (\|B_k\|_2^2 + \|C_k\|_2^2)
++ \frac{(m-1)t}{2}\sum_{k=1}^m \|\widetilde{P}_k\|_2^2
++ \frac{1}{2t}\left(\|C\|_2^2 - \sum_{k=1}^m \|C_k\|_2^2\right).
+\end{align*}
+Substituting $\|\widetilde{P}_k\|_2^2 = \|\widetilde{G}_k\|_2^2 + 2\|B_k\|_2^2 + \|C_k\|_2^2$, the coefficient of $\|C_k\|_2^2$ cancels identically ($1 + \frac{\sqrt{m}-1}{2} - \frac{\sqrt{m}+1}{2} = 0$), leaving
+\begin{equation}\label{eq:m-step3}
+\|X\|_2^2
+\;\le\;
+\frac{\sqrt{m}+1}{2}\|C\|_2^2
++ \sqrt{m}\sum_{k=1}^m \|B_k\|_2^2
++ \frac{\sqrt{m}-1}{2}\sum_{k=1}^m \|\widetilde{G}_k\|_2^2.
+\end{equation}
+Because $0 \le \widetilde{P}_k \le I_n$, we have $\widetilde{P}_k^2 \le \widetilde{P}_k$; compressing to $W$ yields $\widetilde{G}_k^2 + B_k B_k^* \le \widetilde{G}_k$, and taking traces gives $\|B_k\|_2^2 \le \Tr(\widetilde{G}_k) - \|\widetilde{G}_k\|_2^2$. Substituting this into~\eqref{eq:m-step3} yields
+\begin{equation}\label{eq:m-step3b}
+\|X\|_2^2
+\;\le\;
+\frac{\sqrt{m}+1}{2}\|C\|_2^2
++ \sqrt{m}\sum_{k=1}^m \Tr(\widetilde{G}_k)
+- \frac{\sqrt{m}+1}{2}\sum_{k=1}^m \|\widetilde{G}_k\|_2^2.
+\end{equation}
+Now add $r$ and use $\sum_{k=1}^m \Tr(\widetilde{G}_k) = \Tr(G) - \Tr(E) \le \Tr(G) - r$ from~\eqref{eq:trace-E}:
+\begin{equation}\label{eq:m-step4-pre}
+r + \|X\|_2^2
+\;\le\;
+\frac{\sqrt{m}+1}{2}\|C\|_2^2
++ \sqrt{m}\Tr(G) - (\sqrt{m}-1)r
+- \frac{\sqrt{m}+1}{2}\sum_{k=1}^m \|\widetilde{G}_k\|_2^2.
+\end{equation}
+Let $\lambda_1, \dots, \lambda_r \ge 0$ be the eigenvalues of $G$ on the $r$-dimensional space $W$ (if $r = 0$, the sum is empty and~\eqref{eq:m-kink} is immediate). For every $\lambda \in \R$ and every $m \ge 2$, we have the exact square-completion identity
+\begin{equation}\label{eq:m-sos}
+\frac{\sqrt{m}+1}{2}\,\lambda^2 - \sqrt{m}\,\lambda + (\sqrt{m} - 1)
+\;=\;
+\frac{\sqrt{m}+1}{2}\left(\lambda - \frac{\sqrt{m}}{\sqrt{m}+1}\right)^2
++ \frac{m - 2}{2(\sqrt{m}+1)}
+\;\ge\; 0.
+\end{equation}
+Summing~\eqref{eq:m-sos} over $\lambda = \lambda_1, \dots, \lambda_r$ yields $\sqrt{m}\Tr(G) - (\sqrt{m}-1)r \le \frac{\sqrt{m}+1}{2}\|G\|_2^2$. Combining this with Lemma~\ref{lem:truncation}, \eqref{eq:m-step4-pre}, and~\eqref{eq:block-norm} gives
+\begin{equation}\label{eq:m-final}
+\left\|\min\!\left(\left|\sum_{k=1}^m A_k\right|, I_n\right)\right\|_2^2
+\;\le\;
+\frac{1+\sqrt{m}}{2}\bigl(\|G\|_2^2 + \|C\|_2^2\bigr)
+- \frac{1+\sqrt{m}}{2}\sum_{k=1}^m \|\widetilde{G}_k\|_2^2
+\;\le\;
+\frac{1+\sqrt{m}}{2}\|P\|_2^2.
+\end{equation}
+\end{proof}
+
+\subsection{Dimension-Sharp Bound: \texorpdfstring{$C = (1+\sqrt{n})/2$}{C = (1+sqrt(n))/2}}
+
+\begin{proposition}[Dimension-Sharp Kink Inequality]\label{prop:n-bound}
+For all integers $n \ge 1$, $m \ge 1$, and all $A_1, \dots, A_m \in \M$,
+\begin{equation}\label{eq:n-kink}
+\left\| \min\!\left(\left|\sum_{k=1}^m A_k\right|, I_n\right) \right\|_2^2
+\;\le\;
+\frac{1 + \sqrt{n}}{2}
+\left\| \sum_{k=1}^m \min(|A_k|, I_n) \right\|_2^2.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Set $\gamma := \frac{1 + \sqrt{n}}{2} \ge 1$, and observe the exact algebraic identity
+\begin{equation}\label{eq:gamma-id}
+\gamma - 1 \;=\; \frac{\sqrt{n} - 1}{2} \;=\; \frac{n - 1}{2(\sqrt{n} + 1)} \;=\; \frac{n - 1}{4\gamma}.
+\end{equation}
+If $r = n$, then $\min(|\sum_{k=1}^m A_k|, I_n) \le I_n$ has squared Frobenius norm at most $n$, while $\Tr(P) = \Tr(G) \ge \Tr(E) \ge n$ implies $\|P\|_2^2 \ge \frac{1}{n}(\Tr P)^2 \ge n$ by Cauchy-Schwarz; hence the left-hand side of~\eqref{eq:n-kink} is at most $n \le \gamma \|P\|_2^2$.
+
+Assume now that $0 \le r \le n - 1$, so $s := \dim S = n - r \ge 1$. Factor $X = \sum_{k=1}^m U_k \widetilde{P}_k P_S = R L$, where $R \in M_{n \times mn}(\C)$ and $L \in M_{mn \times n}(\C)$ are defined by
+\[
+R := \begin{pmatrix} U_1 \widetilde{P}_1^{1/2} & \cdots & U_m \widetilde{P}_m^{1/2} \end{pmatrix},
+\qquad
+L := \begin{pmatrix} \widetilde{P}_1^{1/2} P_S \\ \vdots \\ \widetilde{P}_m^{1/2} P_S \end{pmatrix}.
+\]
+Then $L^* L = \sum_{k=1}^m P_S \widetilde{P}_k P_S = C$ (acting on $S$ and vanishing on $W$). Since $L L^*$ and $L^* L$ share the same nonzero eigenvalues, $\|L L^*\|_\infty = \|L^* L\|_\infty = \|C\|_\infty$. Consequently $L L^* \le \|C\|_\infty I_{mn}$, so conjugating by $R$ and taking traces yields
+\begin{align}\label{eq:RL-bound}
+\|X\|_2^2
+\;=\;
+\Tr(R L L^* R^*)
+&\;\le\;
+\|C\|_\infty \Tr(R R^*) \nonumber\\
+&\;=\;
+\|C\|_\infty \sum_{k=1}^m \Tr(\widetilde{P}_k)
+\;=\;
+\|C\|_\infty \bigl(\Tr(G) - \Tr(E) + \Tr(C)\bigr).
+\end{align}
+Let $\mu_1 \ge \mu_2 \ge \dots \ge \mu_s \ge 0$ be the eigenvalues of $C$ on $S$, so $\|C\|_\infty = \mu_1$.
+
+If $r = 0$, then $G = 0$, $E = 0$, $s = n$, and $P = C$. Using~\eqref{eq:gamma-id}, we obtain the exact sum-of-squares identity
+\begin{equation}\label{eq:n-sos-r0}
+\gamma \|C\|_2^2 - \mu_1 \Tr(C)
+\;=\;
+\left(\gamma - 1 - \frac{n - 1}{4\gamma}\right)\mu_1^2
++ \gamma \sum_{j=2}^n \left(\mu_j - \frac{\mu_1}{2\gamma}\right)^2
+\;=\;
+\gamma \sum_{j=2}^n \left(\mu_j - \frac{\mu_1}{2\gamma}\right)^2
+\;\ge\; 0,
+\end{equation}
+which combined with~\eqref{eq:RL-bound} proves~\eqref{eq:n-kink} when $r = 0$.
+
+If $1 \le r \le n - 1$, let $\lambda_1, \dots, \lambda_r \ge 0$ be the eigenvalues of $G$ on $W$, and set $\bar{\lambda} := \frac{1}{r}\sum_{i=1}^r \lambda_i = \frac{\Tr(G)}{r}$. By~\eqref{eq:trace-E}, $\bar{\lambda} \ge \frac{\Tr(E)}{r} \ge 1$. Using $\Tr(E) \ge r$ in~\eqref{eq:RL-bound} and Lemma~\ref{lem:truncation}, we have
+\[
+\left\|\min\!\left(\left|\sum_{k=1}^m A_k\right|, I_n\right)\right\|_2^2
+\;\le\;
+r + \mu_1\bigl(r\bar{\lambda} - r + \Tr(C)\bigr).
+\]
+Using $\gamma - 1 - \frac{s - 1}{4\gamma} = \frac{n - s}{4\gamma} = \frac{r}{4\gamma}$ from~\eqref{eq:gamma-id} and $\sum_{i=1}^r \lambda_i^2 = r\bar{\lambda}^2 + \sum_{i=1}^r (\lambda_i - \bar{\lambda})^2$, we obtain the exact sum-of-squares identity
+\begin{align}\label{eq:n-sos-rpos}
+\gamma\bigl(\|G\|_2^2 + \|C\|_2^2\bigr) &- \bigl(r + \mu_1(r\bar{\lambda} - r + \Tr(C))\bigr) \nonumber\\
+=\;&
+\gamma \sum_{i=1}^r (\lambda_i - \bar{\lambda})^2
++ \gamma \sum_{j=2}^s \left(\mu_j - \frac{\mu_1}{2\gamma}\right)^2 \nonumber\\
+&+ r\left[\frac{1}{4\gamma}\bigl(\mu_1 - 2\gamma(\bar{\lambda} - 1)\bigr)^2
++ 2\gamma(\bar{\lambda} - 1) + (\gamma - 1)\right]
+\;\ge\; 0.
+\end{align}
+Every bracketed term is nonnegative because $\bar{\lambda} \ge 1$ and $\gamma \ge 1$. Combining~\eqref{eq:n-sos-rpos} with~\eqref{eq:block-norm} proves~\eqref{eq:n-kink}.
+\end{proof}
+
+\subsection{Proof of Main Theorem and Series Corollary}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+When $m = 1$ or $n = 1$, $\min(m, n) = 1$ and the constant is $1$: for $m = 1$~\eqref{eq:main} is an identity, and for $n = 1$ every nonnegative concave function $f$ is subadditive ($f(x+y) \le f(x) + f(y)$) and nondecreasing, so $f(|\sum_{k=1}^m a_k|) \le f(\sum_{k=1}^m |a_k|) \le \sum_{k=1}^m f(|a_k|)$. For $m, n \ge 2$, combining Proposition~\ref{prop:reduction} with Proposition~\ref{prop:m-bound} yields~\eqref{eq:main} with constant $\sqrt{(1+\sqrt{m})/2}$, while combining Proposition~\ref{prop:reduction} with Proposition~\ref{prop:n-bound} yields~\eqref{eq:main} with constant $\sqrt{(1+\sqrt{n})/2}$. Taking the minimum of the two bounds proves~\eqref{eq:main}.
+
+To prove sharpness for every pair $(m, n) \in \N^2$, set $d := \min(m, n)$ and take $f(t) = t$. For $d = 1$ take any nonzero $A_1 = \dots = A_m \in \M$ with $A_k \ge 0$, giving ratio $1$. For $d \ge 2$, set $c := (\sqrt{d} + 1)^{-1} \in (0, 1)$ and consider the $d \times d$ Gram matrix
+\[
+G_d := (1 - c) I_d + c J_d,
+\]
+where $J_d$ is the all-ones matrix. Its eigenvalues are $1 + (d - 1)c = \sqrt{d} > 0$ (multiplicity $1$) and $1 - c = \frac{\sqrt{d}}{\sqrt{d}+1} > 0$ (multiplicity $d - 1$), so $G_d$ is strictly positive definite. Thus there exist unit vectors $v_1, \dots, v_d \in \C^d \subseteq \C^n$ with $\langle v_j, v_k \rangle = c$ for all $j \ne k$. Fix a unit vector $u \in \C^n$ and define $m$ nonzero rank-one matrices $A_1, \dots, A_m \in \M$ by setting $A_k := |u\rangle\langle v_k|$ for $1 \le k \le d - 1$ and splitting the $d$-th summand into $m - d + 1$ identical positive copies:
+\[
+A_k := \frac{1}{m - d + 1}\,|u\rangle\langle v_d|
+\qquad (d \le k \le m).
+\]
+Then $\sum_{k=1}^m A_k = |u\rangle\langle \sum_{k=1}^d v_k|$ and $\sum_{k=1}^m |A_k| = \sum_{k=1}^d |v_k\rangle\langle v_k|$. Hence
+\[
+\left\|\sum_{k=1}^m A_k\right\|_2^2
+= d + d(d - 1)c
+= d\sqrt{d},
+\qquad
+\left\|\sum_{k=1}^m |A_k|\right\|_2^2
+= d + d(d - 1)c^2
+= \frac{2 d\sqrt{d}}{\sqrt{d} + 1},
+\]
+whose ratio is identically $\frac{1 + \sqrt{d}}{2} = c_2(m, n)^2$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:series}]
+Let $S_M := \sum_{k=1}^M A_k$ and $T_M := \sum_{k=1}^M f(|A_k|)$, which converge in $\M$ to $S := \sum_{k=1}^\infty A_k$ and $T := \sum_{k=1}^\infty f(|A_k|)$ respectively. By Theorem~\ref{thm:main}, $\|f(|S_M|)\|_2 \le \sqrt{(1+\sqrt{n})/2}\,\|T_M\|_2$ for every $M \ge 1$. By continuity of singular values on $\M$, $\sigma_j(S_M) \to \sigma_j(S)$ for each $j = 1, \dots, n$. Because $f$ is continuous on $(0,\infty)$ and satisfies $f(0) \le f(0^+)$, we have $f(\sigma_j(S)) \le \liminf_{M \to \infty} f(\sigma_j(S_M))$ for every $j$ (with equality whenever $\sigma_j(S) > 0$, and $f(0) \le f(0^+)$ when $\sigma_j(S) = 0$). Taking the limit inferior as $M \to \infty$ completes the proof.
+\end{proof}
+
+\section{Complete Equality Characterization and Unattained Sharpness}
+
+\begin{proof}[Proof of Theorem~\ref{thm:equality}]
+Set $C := \frac{1 + \sqrt{d}}{2} > 1$ (since $d = \min(m, n) \ge 2$).
+
+\emph{Necessity of (i).} Suppose equality holds in~\eqref{eq:main}. Comparing~\eqref{eq:lhs-decomp} and~\eqref{eq:rhs-decomp} with $C > 1$, every nonnegative slack term must vanish:
+\begin{enumerate}
+\item From $h(0) n \le C m^2 h(0) n$ and $C m^2 > 1$, we obtain $h(0) = 0$.
+\item Since $(A_1, \dots, A_m) \ne 0$, at least one $P_k^{(0)} = \mathbf{1}_{|A_k| > 0}$ is nonzero, so $\|\sum_{k=1}^m P_k^{(0)}\|_2^2 \ge 1$. From~\eqref{eq:indicator-bound} and $C > 1$, equality forces $c_0 = 0$.
+\item Define the continuous nonnegative function
+\[
+\Delta(a) := C \left\|\sum_{k=1}^m \min(|A_k|, a I_n)\right\|_2^2
+- \left\|\min\!\left(\left|\sum_{k=1}^m A_k\right|, a I_n\right)\right\|_2^2 \;\ge\; 0
+\]
+for $a > 0$. Equality forces $\int_{(0,\infty)} \Delta(a)\,d\nu(a) = 0$. We claim that $\Delta(a) > 0$ strictly for every $a \in (0, M_{\max})$.
+
+First suppose $a < \max_{1 \le k \le m} \|A_k\|_\infty$. Rescaling $A_k \mapsto a^{-1} A_k$, the excess subspace $W(a) = \sum_{k=1}^m \ran(\mathbf{1}_{|A_k| > a})$ has dimension $r = r(a) \ge 1$.
+\begin{itemize}
+\item If $n \le m$ (so $C = \gamma = \frac{1+\sqrt{n}}{2} > 1$): when $r = n$, the proof of Proposition~\ref{prop:n-bound} gives $a^2 n < \gamma a^2 n \le \gamma \|P\|_2^2$; when $1 \le r \le n - 1$, the exact sum-of-squares identity~\eqref{eq:n-sos-rpos} contains the strictly positive term $a^2 r(\gamma - 1) > 0$. Hence $\Delta(a) > 0$.
+\item If $m \le n$ (so $C = \frac{1+\sqrt{m}}{2}$): when $m \ge 3$, \eqref{eq:m-sos} contains the strictly positive term $a^2 r \frac{m-2}{2(\sqrt{m}+1)} > 0$. When $m = 2$, vanishing of the slack in~\eqref{eq:m-final} and~\eqref{eq:m-sos} would simultaneously force $\sum_{k=1}^2 \|\widetilde{G}_k\|_2^2 = 0$ (hence $\widetilde{G}_1 = \widetilde{G}_2 = 0$ and $G = E$) and every eigenvalue $\lambda_i$ of $G$ on $W$ to equal $\frac{\sqrt{2}}{\sqrt{2}+1} = 2 - \sqrt{2} < 1$, contradicting $\sum_{i=1}^r \lambda_i = \Tr(E) \ge r \ge 1$. Thus $\Delta(a) > 0$ for all $m \ge 2$ as well.
+\end{itemize}
+Second, suppose $\max_{1 \le k \le m} \|A_k\|_\infty \le a < \|\sum_{k=1}^m A_k\|_\infty$. Then $\min(|A_k|, a I_n) = |A_k|$ for all $k$, while the top singular value of $\sum_{k=1}^m A_k$ exceeds $a$, so
+\[
+\left\|\min\!\left(\left|\sum_{k=1}^m A_k\right|, a I_n\right)\right\|_2^2
+\;<\;
+\left\|\sum_{k=1}^m A_k\right\|_2^2
+\;\le\;
+C \left\|\sum_{k=1}^m |A_k|\right\|_2^2
+\;=\;
+C \left\|\sum_{k=1}^m \min(|A_k|, a I_n)\right\|_2^2,
+\]
+giving $\Delta(a) > 0$ again.
+\end{enumerate}
+Since $\Delta(a) > 0$ continuously on $(0, M_{\max})$, $\int_{(0,\infty)} \Delta(a)\,d\nu(a) = 0$ forces $\nu((0, M_{\max})) = 0$. Therefore, by~\eqref{eq:stieltjes}, for every $t \in [0, M_{\max}]$ we have $\min(t^2, a^2) = t^2$ for all $a \in \operatorname{supp}(\nu) \subseteq [M_{\max}, \infty)$, so
+\[
+f(t)^2 \;=\; \bigl(c_\infty + \nu([M_{\max}, \infty))\bigr)\,t^2 \;=:\; c^2 t^2.
+\]
+Here $c = 0$ would imply $f(M_{\max}) = 0$, which together with $f(0) = 0$, nonnegativity, and concavity forces $f \equiv 0$, a contradiction. Thus $c > 0$ and $f(t) = c t$ on $[0, M_{\max}]$, proving~(i).
+
+\emph{Characterization of linear equality~(ii).} Given~(i), equality in~\eqref{eq:main} reduces to $\|\sum_{k=1}^m A_k\|_2^2 = C \|\sum_{k=1}^m |A_k|\|_2^2$ with $r = 0$, $P_S = I_n$, $P_k = \widetilde{P}_k = C_k = |A_k|$, and $P = \sum_{k=1}^m |A_k|$.
+
+\emph{Case $m \le n$.} Tracing the proof of Proposition~\ref{prop:m-bound} with $r = 0$, equality holds if and only if every intermediate inequality is an equality:
+\begin{itemize}
+\item $(\sum_{k=1}^m \|A_k\|_2)^2 = m \sum_{k=1}^m \|A_k\|_2^2$, which holds iff $\|A_1\|_2 = \dots = \|A_m\|_2 =: \alpha > 0$;
+\item AM-GM equality for every $j \ne k$ at $t = (\sqrt{m}+1)^{-1}$, which holds iff $\Tr(|A_j||A_k|) = t^2 \|A_j\|_2 \|A_k\|_2 = \alpha^2 (\sqrt{m}+1)^{-2}$;
+\item Cauchy-Schwarz equality $\operatorname{Re}\Tr(A_j^* A_k) = \sqrt{\|A_j\|_2 \|A_k\|_2 \Tr(|A_j||A_k|)} = \alpha^2(\sqrt{m}+1)^{-1}$ for all $j \ne k$.
+\end{itemize}
+In particular, equality in $\Tr((U_j |A_j| U_j^*)(U_k |A_k| U_k^*)) \le \|A_j\|_2 \|A_k\|_2$ forces $U_j |A_j| U_j^* = |A_j^*|$ to be proportional (hence equal, since $\|A_j^*\|_2 = \alpha$) for all $j$. Conversely, if the stated trace conditions hold, direct expansion gives $\|\sum A_k\|_2^2 = m\sqrt{m}\,\alpha^2$ and $\|\sum |A_k|\|_2^2 = \frac{2m\sqrt{m}}{\sqrt{m}+1}\alpha^2$, yielding exact ratio $\frac{1+\sqrt{m}}{2}$.
+
+\emph{Case $m \ge n$.} Tracing Proposition~\ref{prop:n-bound} with $r = 0$, equality holds if and only if both~\eqref{eq:n-sos-r0} and~\eqref{eq:RL-bound} are equalities. By~\eqref{eq:n-sos-r0}, the eigenvalues of $P = \sum_{k=1}^m |A_k|$ must be $\mu_1 > 0$ (multiplicity~$1$) and $\mu_2 = \dots = \mu_n = \frac{\mu_1}{1+\sqrt{n}}$ (multiplicity~$n-1$). Letting $w \in \C^n$ be the unit eigenvector of $P$ for the simple top eigenvalue $\mu_1$, we have $P = \mu_1 |w\rangle\langle w| + \frac{\mu_1}{1+\sqrt{n}}(I_n - |w\rangle\langle w|)$ and $\Tr(P) = \sqrt{n}\,\mu_1$.
+
+Because $\mu_1$ is a \emph{simple} eigenvalue of $L^* L = P$, it is also a simple eigenvalue of $L L^*$, with unique unit eigenvector $\xi := \mu_1^{-1/2} L w \in \C^{mn}$. Equality in~\eqref{eq:RL-bound} states $\Tr(R(\mu_1 I_{mn} - L L^*) R^*) = 0$; since $\mu_1 I_{mn} - L L^* \ge 0$, this forces $R(\mu_1 I_{mn} - L L^*) = 0$, so every row of $R$ is a scalar multiple of $\xi^*$. Hence $R = \beta |u\rangle\langle \xi|$ for a unit vector $u \in \C^n$ and scalar $\beta \ne 0$. Comparing the $k$-th block column gives
+\[
+U_k |A_k|^{1/2} \;=\; \beta \mu_1^{-1/2}\,|u\rangle\langle w| |A_k|^{1/2}
+\qquad (k = 1, \dots, m).
+\]
+Multiplying on the right by $|A_k|^{1/2}$ shows $A_k = \beta \mu_1^{-1/2}\,|u\rangle\langle |A_k| w|$, so every nonzero $A_k$ has rank~$1$ with common left singular vector $u$, i.e., $A_k = |u\rangle\langle v_k|$ for $v_k = \overline{\beta}\mu_1^{-1/2} |A_k| w \in \C^n$. Moreover, computing $\Tr(R R^*)$ gives $|\beta|^2 = \Tr(P) = \sqrt{n}\,\mu_1$, so $|\beta|\mu_1^{-1/2} = n^{1/4}$. Taking the Frobenius norm squared of $U_k |A_k|^{1/2} = \beta\mu_1^{-1/2} |u\rangle\langle w||A_k|^{1/2}$ gives $\|v_k\| = \Tr(|A_k|) = \sqrt{n}\,\langle w, |A_k| w\rangle = \sqrt{n}\,|\langle w, v_k\rangle|^2 / \|v_k\|$, hence $|\langle w, v_k\rangle| = n^{-1/4}\|v_k\|$. Absorbing the global phase of $\beta$ into $u$ gives $\langle w, v_k\rangle = n^{-1/4}\|v_k\| > 0$ for every nonzero $v_k$.
+
+Conversely, if $A_k = |u\rangle\langle v_k|$ satisfy $\langle w, v_k\rangle = n^{-1/4}\|v_k\|$ and $P = \sum_{k: v_k \ne 0} |v_k\rangle\langle v_k|/\|v_k\| = \mu_1 |w\rangle\langle w| + \frac{\mu_1}{1+\sqrt{n}}(I_n - |w\rangle\langle w|)$, then
+\begin{align*}
+\left\|\sum_{k=1}^m A_k\right\|_2^2
+&= \left\|\sum_{k=1}^m v_k\right\|_2^2
+\ge \left|\left\langle w, \sum_{k=1}^m v_k\right\rangle\right|^2 \\
+&= \left(n^{-1/4}\sum_{k=1}^m \|v_k\|\right)^2
+= n^{-1/2}(\Tr P)^2
+= \sqrt{n}\,\mu_1^2,
+\end{align*}
+while $\|P\|_2^2 = \mu_1^2 + (n-1)\frac{\mu_1^2}{(1+\sqrt{n})^2} = \frac{2\sqrt{n}}{1+\sqrt{n}}\mu_1^2$, so $\|\sum A_k\|_2^2 / \|P\|_2^2 \ge \frac{1+\sqrt{n}}{2}$, forcing exact equality.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:unattained}]
+Let $(A_1, \dots, A_m)$ be the nonzero linear extremal tuple from the proof of Theorem~\ref{thm:main}, attaining $\|\sum A_k\|_2^2 = c_2(m, n)^2 \|\sum |A_k|\|_2^2$. If $f(0) = 0$ and $0 < f'_+(0) < \infty$, then $\varepsilon^{-1} f(\varepsilon t) \to f'_+(0)\,t$ as $\varepsilon \downarrow 0$ for every $t \ge 0$, so evaluating~\eqref{eq:main} on $(\varepsilon A_1, \dots, \varepsilon A_m)$ and letting $\varepsilon \downarrow 0$ yields the supremum $c_2(m, n)$. Likewise, if $f'_\infty = \lim_{t \to \infty} f(t)/t > 0$, then $R^{-1} f(R t) \to f'_\infty t$ as $R \to \infty$, so evaluating on $(R A_1, \dots, R A_m)$ and letting $R \to \infty$ again yields $c_2(m, n)$. Unattainability follows directly from Theorem~\ref{thm:equality}(i), since any nonzero tuple has $M_{\max} > 0$, on which $f$ cannot be linear.
+\end{proof}
+
+\section{Power-Function Phase Transition in Schatten \texorpdfstring{$p$}{p}-Norms}
+
+\begin{proof}[Proof of Theorem~\ref{thm:power}]
+\emph{Part (a): $\alpha p \le 1$.} Since $\alpha p \in (0, 1]$, the function $g(t) := t^{\alpha p}$ is nonnegative and concave on $[0,\infty)$. By Rotfel'd's subadditivity theorem for concave functions of singular values~\cite{Rotfeld1969} (see also Bourin and Uchiyama~\cite{BourinUchiyama2007}), applied inductively to $m$ summands,
+\[
+\left\|\left|\sum_{k=1}^m A_k\right|^\alpha\right\|_p^p
+\;=\;
+\Tr\!\left(\left|\sum_{k=1}^m A_k\right|^{\alpha p}\right)
+\;\le\;
+\sum_{k=1}^m \Tr\bigl(|A_k|^{\alpha p}\bigr)
+\;=\;
+\sum_{k=1}^m \Tr\bigl(P_k^p\bigr),
+\]
+where $P_k := |A_k|^\alpha \ge 0$. It remains to recall the standard superadditivity $\sum_{k=1}^m \Tr(P_k^p) \le \Tr((\sum_{k=1}^m P_k)^p)$ for $p \ge 1$: setting $Q := \sum_{k=1}^m P_k$, if $Q = 0$ both sides vanish; otherwise, forming the $mn \times mn$ positive semidefinite block matrix $M := V V^*$ with $V := (P_1^{1/2}, \dots, P_m^{1/2})^T$, its diagonal blocks are $P_1, \dots, P_m$ and its nonzero spectrum coincides with that of $V^* V = Q$. By the pinching inequality for the convex function $t \mapsto t^p$ ($p \ge 1$), $\sum_{k=1}^m \Tr(P_k^p) \le \Tr(M^p) = \Tr(Q^p)$. Thus $c_p(t^\alpha, m, n) \le 1$, and taking $A_1 = \dots = A_m = I_n$ shows $c_p(t^\alpha, m, n) = 1$.
+
+\emph{Part (b): $p > 1$ and $\alpha \in (\frac{2}{p+1}, 1]$.} It suffices to construct a $2 \times 2$ pair $(A, B)$ with $\||A+B|^\alpha\|_p^p > \||A|^\alpha + |B|^\alpha\|_p^p$, since we may embed $(A, B)$ into $\M$ by zero-padding and set $A_3 = \dots = A_m = 0$.
+
+First treat $\alpha = 1$. Take $A = |e_1\rangle\langle v_1|$ and $B = |e_1\rangle\langle v_2|$ with unit vectors $v_1, v_2 \in \R^2$ satisfying $\langle v_1, v_2 \rangle = 1 - \varepsilon$ ($\varepsilon \in (0, 1)$). Then $|A+B|$ has single nonzero singular value $\sqrt{4 - 2\varepsilon}$, while $|A| + |B|$ has eigenvalues $2 - \varepsilon$ and $\varepsilon$. As $\varepsilon \downarrow 0$,
+\[
+\||A+B|\|_p^p - \||A| + |B|\|_p^p
+= (4 - 2\varepsilon)^{p/2} - (2 - \varepsilon)^p - \varepsilon^p
+= 2^p\left[\left(1 - \frac{\varepsilon}{2}\right)^{p/2} - \left(1 - \frac{\varepsilon}{2}\right)^p\right] - \varepsilon^p.
+\]
+Expanding in $\varepsilon \downarrow 0$ gives $2^p(\frac{p}{4}\varepsilon + O(\varepsilon^2)) - \varepsilon^p = 2^{p-2} p \varepsilon - \varepsilon^p + O(\varepsilon^2) > 0$ for every $p > 1$ once $\varepsilon$ is sufficiently small.
+
+Now treat $\alpha \in (\frac{2}{p+1}, 1)$, so $1 - \alpha > 0$ and $\alpha p > 2 - \alpha$. Set $c_t := 1/\sqrt{2}$ (so $1 - c_t^2 = 1/2$), $\kappa := \frac{\alpha c_t}{2} > 0$, and for $r \in (0, 1)$ small enough that $c_p := \kappa r^{1-\alpha} \in (0, 1/2)$, take unit vectors $u_1, u_2, v_1, v_2 \in \R^2$ with $\langle u_1, u_2 \rangle = c_t$ and $\langle v_1, v_2 \rangle = c_p$, and set $A := r |u_1\rangle\langle v_1|$, $B := |u_2\rangle\langle v_2|$.
+
+The eigenvalues $\lambda_1 \ge \lambda_2 > 0$ of $|A+B|^2$ have trace and determinant
+\[
+\lambda_1 + \lambda_2 = 1 + 2\kappa c_t r^{2-\alpha} + r^2,
+\qquad
+\lambda_1 \lambda_2 = \frac{1}{2} r^2(1 - c_p^2).
+\]
+Since $r^2 = o(r^{2-\alpha})$ as $r \downarrow 0$, we obtain $\lambda_2 = \frac{1}{2} r^2(1 + o(1))$ and $\lambda_1 = 1 + 2\kappa c_t r^{2-\alpha} + O(r^2)$, whence
+\[
+\||A+B|^\alpha\|_p^p
+\;=\;
+\lambda_1^{\alpha p / 2} + \lambda_2^{\alpha p / 2}
+\;=\;
+1 + \alpha p \kappa c_t r^{2-\alpha} + 2^{-\alpha p / 2} r^{\alpha p} + o(r^{2-\alpha}) + o(r^{\alpha p}).
+\]
+Meanwhile, $|A|^\alpha + |B|^\alpha = r^\alpha |v_1\rangle\langle v_1| + |v_2\rangle\langle v_2|$ has eigenvalues $\mu_1 > \mu_2 > 0$ satisfying $\mu_1 + \mu_2 = 1 + r^\alpha$ and $\mu_1 \mu_2 = r^\alpha(1 - c_p^2)$. Solving the quadratic explicitly gives
+\[
+\mu_1
+= \frac{1 + r^\alpha + (1 - r^\alpha)\sqrt{1 + \frac{4 r^\alpha c_p^2}{(1 - r^\alpha)^2}}}{2}
+= 1 + \frac{r^\alpha c_p^2}{1 - r^\alpha} + O(r^{2\alpha} c_p^4)
+= 1 + \kappa^2 r^{2-\alpha} + o(r^{2-\alpha}),
+\]
+and $\mu_2 = r^\alpha(1 - O(r^{2-2\alpha})) = r^\alpha(1 + o(1))$. Raising to the $p$-th power gives
+\[
+\||A|^\alpha + |B|^\alpha\|_p^p
+\;=\;
+\mu_1^p + \mu_2^p
+\;=\;
+1 + p \kappa^2 r^{2-\alpha} + r^{\alpha p} + o(r^{2-\alpha}) + o(r^{\alpha p}).
+\]
+Subtracting the two expansions and using $\alpha p \kappa c_t - p \kappa^2 = \frac{\alpha^2 p c_t^2}{4} = \frac{\alpha^2 p}{8}$ together with $r^{\alpha p} = o(r^{2-\alpha})$ (since $\alpha p > 2 - \alpha$) yields
+\[
+\||A+B|^\alpha\|_p^p - \||A|^\alpha + |B|^\alpha\|_p^p
+\;=\;
+\frac{\alpha^2 p}{8}\,r^{2-\alpha} + o(r^{2-\alpha})
+\;>\; 0
+\]
+for all sufficiently small $r > 0$. This proves $c_p(t^\alpha, m, n) > 1$.
+\end{proof}
+
+\begin{remark}[Explicit Pythagorean Rational Witnesses at $p = 2$]
+Table~\ref{tab:witnesses} records three explicit rational $2 \times 2$ rank-one pairs $A = r|u_1\rangle\langle v_1|$, $B = |u_2\rangle\langle v_2|$ constructed from Pythagorean triples $(c_t, s_t)$ and $(c_p, s_p)$ with rational $r = q_0^d$ so that the right-hand side $r^{2\alpha} + 1 + 2 r^\alpha c_p^2$ is an exact rational number. In particular, at $\alpha = 9/10$ with $r = 1$, $c_t = 1$, and $c_p = 5/13$, $|A+B|^2$ has a single nonzero eigenvalue $36/13$ while $\||A|^{9/10} + |B|^{9/10}\|_2^2 = 388/169$, so $\||A+B|^{9/10}\|_2^2 > \||A|^{9/10} + |B|^{9/10}\|_2^2$ is equivalent to the pure integer inequality $36^9 \cdot 13^{11} > 388^{10}$.
+\end{remark}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Certified Pythagorean rational witnesses establishing $c_2(t^\alpha, 2, 2) > 1$ strictly.}
+\label{tab:witnesses}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$\alpha$ & $r$ & $(c_t, s_t)$ & $(c_p, s_p)$ & Certified lower margin & Ratio (10 digits) \\
+\midrule
+$3/4$ & $(1/3)^4 = 1/81$ & $(4/5, 3/5)$ & $(19/181, 180/181)$ & $> 7/10^5$ & $1.0000714944$ \\
+$4/5$ & $(2/3)^5 = 32/243$ & $(4/5, 3/5)$ & $(11/61, 60/61)$ & $> 37/10^4$ & $1.0035666390$ \\
+$9/10$ & $1$ & $(1, 0)$ & $(5/13, 12/13)$ & $> 1/5$ & $1.0893770272$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Machine Verification and Reproducible Audit Architecture}
+
+All algebraic identities, sharpness constructions, rational-interval power witnesses, and negative controls in this paper are independently verified by an open-source MIT-licensed verification suite available at \url{https://github.com/lluiseriksson/lee-concave-matrix-conjecture}. We document each layer explicitly so that every code-level assertion maps one-to-one to the manuscript:
+
+\begin{enumerate}
+\item \emph{Zero-float exact algebraic and rational-interval verifier (\texttt{verify/verify\_zero\_float.py}).} An AST self-audit confirms strictly $(0, 0, 0)$ floating-point literals, \texttt{float()} calls, and floating-point library imports. Working purely in $\Q$ and exact quadratic extensions $\Q(\sqrt{d})$ (represented as exact pairs $(a, b) \in \Q^2$ with exact sign tests), the script verifies:
+\begin{itemize}
+\item the $m$-summand square-completion identity~\eqref{eq:m-sos} and linear AM-GM cancellation at $t = (\sqrt{m}+1)^{-1}$ for $2 \le m \le 20$;
+\item the dimension-sharp identity~\eqref{eq:gamma-id} and sum-of-squares identity~\eqref{eq:n-sos-rpos} for $2 \le n \le 10$ across every split $1 \le r \le n - 1$;
+\item the equiangular sharpness witnesses for all pairs $2 \le m, n \le 8$;
+\item discrete Choquet-Cauchy-Schwarz inequalities~\eqref{eq:pointwise-cs} and the complete truncation chain for an explicit rational $2 \times 2$ pair; and
+\item the three power-function witnesses of Table~\ref{tab:witnesses} via exact monotone Newton $k$-th root enclosures $x_{\mathrm{lo}}^k \le x \le x_{\mathrm{hi}}^k$ with upward rational ceiling \texttt{\_ceil\_rat} at denominator $10^{24}$ (certifying margins $> 7/10^5$, $> 37/10^4$, and $> 1/5$, plus the exact integer check $36^9 \cdot 13^{11} > 388^{10}$).
+\end{itemize}
+\item \emph{Arbitrary-precision verification (\texttt{verify/hp\_check.py}).} At 100 decimal digits of precision in \texttt{mpmath}, the script verifies exact linear attainment to $10^{-45}$ across $(m, n) \in \{2, 3, 4\}^2$, strict inequality for six nonlinear concave functions ($\min(t,1)$, $\log(1+t)$, $t/(1+t)$, $1 - e^{-t}$, $\sqrt{t}$, and $1 + t$), infinitesimal approach to $c_2(m, n)$ for $\log(1+t)$ at scale $\varepsilon = 10^{-20}$, Theorem~\ref{thm:main} on non-normal full-rank $3 \times 3$ tuples including concave functions with a jump at $0$, and Theorem~\ref{thm:power}(b) at $p = 2, 3, 4$.
+\item \emph{Adversarial test suite (\texttt{tests/test\_verify.py}).} Executed under \texttt{pytest -W error}, including negative controls confirming that dropping concavity ($f(t) = t^2$) violates~\eqref{eq:main} even in dimension $1$, that any constant strictly below $c_2(m, n)$ fails on the equiangular witness for all $2 \le m, n \le 6$, that $c = 1$ fails for $\alpha \in \{3/4, 4/5, 9/10\}$, that $f_1(t) = \min(t, 1)$ has strict slack when $r \ge 1$, and that the AST detector flags injected floating-point operations.
+\item \emph{Lean~4.36.0 \texttt{Init}-only formalization.} Built with zero external dependencies and strict warnings enabled (\texttt{-DwarningAsError=true}), the modules \texttt{LeeConjecture.lean} and \texttt{AuditAxioms.lean} (in \texttt{lean/}) formally prove the 11 core theorems listed in Table~\ref{tab:lean} over $\mathbb{Z}$ and $\mathbb{N}$. All 11 proofs are complete and constructive, with \texttt{\#print axioms} verifying that every theorem depends solely on axioms inside $\{\texttt{propext}, \texttt{Quot.sound}\}$.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Summary of \texttt{Init}-only Lean~4.36.0 theorems verified in \texttt{lean/LeeConjecture.lean}.}
+\label{tab:lean}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Lean theorem & Mathematical content \\
+\midrule
+\texttt{m\_bound\_square\_completion} & Cleared-denominator identity~\eqref{eq:m-sos} for all $m, s, \lambda, q \in \mathbb{Z}$ \\
+\texttt{m\_bound\_nonneg} & Nonnegativity of~\eqref{eq:m-sos} for all $m \ge 2$ \\
+\texttt{m\_bound\_pos\_of\_ge\_three} & Strict positivity of~\eqref{eq:m-sos} for all $m \ge 3$ \\
+\texttt{n\_bound\_core\_sos} & Dimension-sharp core sum-of-squares identity in~\eqref{eq:n-sos-rpos} \\
+\texttt{n\_bound\_core\_nonneg} & Nonnegativity of~\eqref{eq:n-sos-rpos} core for all $s \ge 1, \bar{\lambda} \ge 1$ \\
+\texttt{n\_bound\_core\_pos} & Strict positivity of~\eqref{eq:n-sos-rpos} core for all $s \ge 2, \bar{\lambda} \ge 1$ \\
+\texttt{linear\_amgm\_cancellation} & Exact AM-GM diagonal cancellation at $t = (\sqrt{m}+1)^{-1}$ \\
+\texttt{sharpness\_equiangular\_identity} & Exact sharpness ratio $(1+\sqrt{d})/2$ for $d$ equiangular vectors \\
+\texttt{discrete\_choquet\_cauchy\_schwarz} & Arbitrary-measure discrete~\eqref{eq:pointwise-cs} via Lagrange's identity \\
+\texttt{power\_nine\_tenths\_witness} & Exact integer witness $388^{10} < 36^9 \cdot 13^{11}$ ($\alpha = 9/10$) \\
+\texttt{nonconcave\_square\_violates\_bound} & Exact negative control $8 < (16 - 2)^2$ for $f(t) = t^2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+
+\bibitem{AudenaertKittaneh2012}
+K.~M.~R. Audenaert and F.~Kittaneh,
+\emph{Problems and conjectures in matrix and operator inequalities},
+arXiv:1201.5232 [math.FA] (2012).
+
+\bibitem{Bourin2009}
+J.-C. Bourin,
+\emph{Matrix subadditivity inequalities and block-matrices},
+Internat. J. Math. \textbf{20} (2009), 679-691.
+
+\bibitem{BourinUchiyama2007}
+J.-C. Bourin and M.~Uchiyama,
+\emph{A matrix subadditivity inequality for $f(A+B)$ and $f(A)+f(B)$},
+Linear Algebra Appl. \textbf{423} (2007), 512-518.
+
+\bibitem{Lee2012}
+E.-Y. Lee,
+\emph{How to compare the absolute values of operator sums and the sums of absolute values?},
+Operators and Matrices \textbf{6} (2012), no.~4, 613-619.
+
+\bibitem{LinZhang2022}
+J.~Lin and L.~Zhang,
+\emph{A proof of Lee's conjecture on the sum of absolute values of matrices},
+J. Math. Anal. Appl. \textbf{516} (2022), no.~2, 126542.
+
+\bibitem{Rotfeld1969}
+S.~Yu. Rotfel'd,
+\emph{The singular numbers of the sum of completely continuous operators},
+in Topics in Mathematical Physics, Vol.~3, Consultants Bureau, New York, 1969, pp.~73-78.
+
+\bibitem{TangZhang2025}
+Q.~Tang and S.~Zhang,
+\emph{Generalizing Lee's conjecture on the sum of absolute values of matrices},
+arXiv:2510.16846 [math.FA] (2025).
+
+\bibitem{Zhang2025}
+T.~Zhang,
+\emph{A new proof of Lee's conjecture on the Frobenius norm via the matrix Cauchy-Schwarz inequality},
+arXiv:2507.02684 [math.FA] (2025).
+
+\end{thebibliography}
+
+\end{document}

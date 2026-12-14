@@ -1,0 +1,13 @@
+import LeeConjecture
+
+#print axioms LeeConjecture.m_bound_square_completion
+#print axioms LeeConjecture.m_bound_nonneg
+#print axioms LeeConjecture.m_bound_pos_of_ge_three
+#print axioms LeeConjecture.n_bound_core_sos
+#print axioms LeeConjecture.n_bound_core_nonneg
+#print axioms LeeConjecture.n_bound_core_pos
+#print axioms LeeConjecture.linear_amgm_cancellation
+#print axioms LeeConjecture.sharpness_equiangular_identity
+#print axioms LeeConjecture.discrete_choquet_cauchy_schwarz
+#print axioms LeeConjecture.power_nine_tenths_witness
+#print axioms LeeConjecture.nonconcave_square_violates_bound
