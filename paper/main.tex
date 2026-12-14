@@ -39,35 +39,35 @@
 
 \title{\textbf{Sharp Frobenius Subadditivity for Concave Functions of Matrix Sums: Resolution of the Lee-Audenaert-Kittaneh Conjecture for All Dimensions, Summands, and Hilbert-Schmidt Operators}}
 \author{Lluis Eriksson}
-\date{December 2026}
+\date{}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We resolve in full generality the concave-function Frobenius subadditivity conjecture of Eun-Young Lee (2012) and Audenaert and Kittaneh (2012, Problem~1, Eq.~(Fc)), and establish its sharp simultaneous extension to arbitrary numbers of summands $m \ge 1$, arbitrary matrix dimensions $n \ge 1$, and infinite-dimensional Hilbert-Schmidt operators. For every $n \ge 1$, every $m \ge 1$, every tuple $A_1, \dots, A_m \in \M$, and every nonnegative concave function $f : [0,\infty) \to [0,\infty)$ (allowing a jump discontinuity at $0$), we prove that
+We resolve in full generality the concave-function Frobenius subadditivity conjecture of Eun-Young Lee (2012) and Audenaert and Kittaneh (2012, Section~2, Problem~1, Eq.~(Fc)), and establish its sharp simultaneous extension to arbitrary numbers of summands $m \ge 1$, arbitrary matrix dimensions $n \ge 1$, and infinite-dimensional Hilbert-Schmidt operators. For every $n \ge 1$, every $m \ge 1$, every tuple $A_1, \dots, A_m \in \M$, and every nonnegative concave function $f : [0,\infty) \to [0,\infty)$ (allowing a jump discontinuity at $0$), we prove that
 \[
 \left\| f\!\left(\left|\sum_{k=1}^m A_k\right|\right) \right\|_2
 \;\le\;
 \sqrt{\frac{1 + \sqrt{\min(m, n)}}{2}}
 \left\| \sum_{k=1}^m f(|A_k|) \right\|_2.
 \]
-The constant $\sqrt{(1 + \sqrt{\min(m,n)})/2}$ is sharp for every pair $(m, n) \in \N^2$, even when all $m$ summands are required to be nonzero, strictly improving the linear $m$-summand constant $\sqrt{(1+\sqrt{m})/2}$ whenever $m > n$ and yielding an $m$-uniform inequality for convergent matrix series in $\M$. Because our summand-sharp proof is dimension-free, the bound with constant $\sqrt{(1+\sqrt{m})/2}$ extends directly to all $m$-tuples of Hilbert-Schmidt operators on any separable complex Hilbert space whenever $f(0) = 0$. Our method combines an elementary single-integral representation of $h(s) = f(\sqrt{s})^2$ with a Cauchy-Schwarz reduction to the canonical kink function $f_1(t) = \min(t, 1)$, followed by two coordinate-free truncation inequalities that close via exact algebraic sum-of-squares identities. We establish a complete equality characterization for all $m, n \ge 2$ and all nonnegative concave $f$: equality holds if and only if $f$ is strictly linear on $[0, M_{\max}]$ and the tuple is a linear extremal, with rank-one rigidity and fixed cone angle $\arccos(n^{-1/4})$ whenever $m \ge n$. Consequently, piecewise-linear functions such as $\min(t, a)$ ($a > 0$) attain the sharp constant precisely when $M_{\max} \le a$, whereas every concave function that is not linear on $[0, \delta]$ for any $\delta > 0$ (or satisfies $f(0) > 0$) with either $0 < f'_+(0) < \infty$ or $f'_\infty > 0$ approaches the sharp constant without attaining it on any nonzero tuple. Finally, for power functions $f_\alpha(t) = t^\alpha$ in Schatten $p$-norms ($p \ge 1$), we establish a dichotomy: the sharp constant equals $1$ for $\alpha p \le 1$, whereas $c_p(t^\alpha, m, n) > 1$ strictly whenever $p > 1$ and $\alpha \in (2/(p+1), 1]$, with strict upper bound $c_2(t^\alpha, m, n) < \sqrt{(1+\sqrt{\min(m,n)})/2}$ for all $\alpha \in (0, 1)$.
+The constant $\kappa_{m,n} := \sqrt{(1 + \sqrt{\min(m,n)})/2}$ is sharp for every pair $(m, n) \in \N^2$, even when all $m$ summands are required to be nonzero, strictly improving the linear $m$-summand constant $\sqrt{(1+\sqrt{m})/2}$ whenever $m > n$ and yielding an $m$-uniform inequality for convergent matrix series in $\M$. Because our summand-sharp proof is dimension-free, the bound with constant $\sqrt{(1+\sqrt{m})/2}$ extends directly to all $m$-tuples of Hilbert-Schmidt operators on any separable complex Hilbert space whenever $f(0) = 0$. Our method combines an elementary single-integral representation of $h(s) = f(\sqrt{s})^2$ with a Cauchy-Schwarz reduction to the canonical kink function $f_1(t) = \min(t, 1)$, followed by two coordinate-free truncation inequalities that close via exact algebraic sum-of-squares identities. We establish a complete equality characterization for all $m, n \ge 2$ and all nonnegative concave $f$: equality holds if and only if $f$ is strictly linear on $[0, M_{\max}]$ and the tuple is a linear extremal, with rank-one rigidity and fixed cone angle $\arccos(n^{-1/4})$ whenever $m \ge n$. Consequently, piecewise-linear functions such as $\min(t, a)$ ($a > 0$) attain $\kappa_{m,n}$ precisely when $M_{\max} \le a$, whereas every concave function that is not linear on $[0, \delta]$ for any $\delta > 0$ and satisfies $f(0) = 0 < f'_+(0) < \infty$ (such as $\log(1+t)$), as well as every concave function with $f(0) > 0$ and $f'_\infty > 0$ (such as $a + bt$ with $a, b > 0$), has supremum $\kappa_{m,n}$ that is strictly unattained by every nonzero tuple. Finally, for power functions $f_\alpha(t) = t^\alpha$ in Schatten $p$-norms ($p \ge 1$), we establish a dichotomy: the sharp constant equals $1$ for $\alpha p \le 1$, whereas $c_p(t^\alpha, m, n) > 1$ strictly whenever $p > 1$ and $\alpha \in (2/(p+1), 1]$, with strict upper bound $c_2(t^\alpha, m, n) < \kappa_{m,n}$ for all $\alpha \in (0, 1)$.
 \end{abstract}
 
 \section{Introduction and Main Results}
 
-Let $\M$ denote the space of $n \times n$ complex matrices equipped with the modulus $|A| = (A^* A)^{1/2}$, the Frobenius (Hilbert-Schmidt) norm $\|A\|_2 = (\Tr |A|^2)^{1/2}$, the operator norm $\|A\|_\infty$, and the Schatten $p$-norms $\|A\|_p = (\Tr |A|^p)^{1/p}$ for $1 \le p < \infty$. For any nonnegative concave function $f : [0,\infty) \to [0,\infty)$, Bourin~\cite{Bourin2009} established that
+Let $\M$ denote the space of $n \times n$ complex matrices equipped with the modulus $|A| = (A^* A)^{1/2}$, the Frobenius (Hilbert-Schmidt) norm $\|A\|_2 = (\Tr |A|^2)^{1/2}$, the operator norm $\|A\|_\infty$, and the Schatten $p$-norms $\|A\|_p = (\Tr |A|^p)^{1/p}$ for $1 \le p < \infty$. For positive semidefinite matrices $A, B \in \M$ and any nonnegative concave function $f : [0,\infty) \to [0,\infty)$, Bourin and Uchiyama~\cite{BourinUchiyama2007} proved $\|f(A + B)\| \le \|f(A) + f(B)\|$ for every unitarily invariant norm $\|\cdot\|$, and Bourin~\cite{Bourin2010} extended this inequality to \emph{normal} matrices:
 \begin{equation}\label{eq:bourin-normal}
-\|f(|A + B|)\| \;\le\; \|f(|A|) + f(|B|)\|
+\|f(|A + B|)\| \;\le\; \|f(|A|) + f(|B|)\|.
 \end{equation}
-holds for every unitarily invariant norm $\|\cdot\|$ whenever $A, B \in \M$ are \emph{normal}. For general non-normal matrices, \eqref{eq:bourin-normal} fails already for $f(t) = t$ and $2 \times 2$ rank-one matrices.
+For general non-normal matrices, \eqref{eq:bourin-normal} fails already for $f(t) = t$ and $2 \times 2$ rank-one matrices.
 
 In~\cite{Lee2012}, Eun-Young Lee proved that for every unitarily invariant norm, all $n \ge 1$, all $A, B \in \M$, and all nonnegative concave functions $f : [0,\infty) \to [0,\infty)$,
 \begin{equation}\label{eq:lee-sqrt2}
 \|f(|A + B|)\| \;\le\; \sqrt{2}\,\|f(|A|) + f(|B|)\|,
 \end{equation}
-where $\sqrt{2}$ is sharp for the operator norm. In the survey of Audenaert and Kittaneh~\cite{AudenaertKittaneh2012} (Section~3, Problem~1, Eq.~(Fc)), this problem was highlighted as follows:
+where $\sqrt{2}$ is sharp for the operator norm. In the survey of Audenaert and Kittaneh~\cite{AudenaertKittaneh2012} (Section~2, \emph{Matrix subadditivity inequalities}, Problem~1, Eq.~(Fc)), this problem was recorded verbatim as follows:
 \begin{quote}
 \emph{``For a given unitarily invariant norm is there a constant $c$ such that $|||f(|A+B|)||| \le c\, |||f(|A|) + f(|B|)|||$ holds for all $A, B \in \M$ and for all concave functions $f : [0,\infty) \to [0,\infty)$. Lee asked this question in~\cite{Lee2012} for the special case of Schatten $p$-norms and conjectured that inequality~(Fc) holds with constant $c = \sqrt{(1+\sqrt{2})/2}$ for all non-negative concave $f$ when the norm is the Frobenius norm ($p = 2$).''}
 \end{quote}
@@ -77,7 +77,7 @@ That is, the full concave-function Frobenius conjecture asserts that
 \end{equation}
 for all $A, B \in \M$ and all nonnegative concave $f : [0,\infty) \to [0,\infty)$.
 
-Subsequent work in the literature resolved the \emph{linear} case $f(t) = t$ of~\eqref{eq:lee-conjecture} (also frequently called Lee's conjecture): J.~Lin and L.~Zhang~\cite{LinZhang2022} proved $\|A+B\|_2 \le \sqrt{(1+\sqrt{2})/2}\,\||A|+|B|\|_2$ via Frobenius matrix-angle inequalities; T.~Zhang~\cite{Zhang2025} gave a streamlined proof of the linear $m = 2$ case via the matrix Cauchy-Schwarz inequality; and Q.~Tang and S.~Zhang~\cite{TangZhang2025} extended the linear case $f(t) = t$ to $m$ summands with sharp constant $\sqrt{(1+\sqrt{m})/2}$. By contrast, the general concave-function conjecture~\eqref{eq:lee-conjecture} of Lee~\cite{Lee2012} and Audenaert and Kittaneh~\cite{AudenaertKittaneh2012} (Problem~1, Eq.~(Fc)), together with its behavior across arbitrary $(m, n)$ and infinite-dimensional Hilbert-Schmidt spaces, has remained open.
+Subsequent work in the literature resolved the \emph{linear} case $f(t) = t$ of~\eqref{eq:lee-conjecture} (also frequently called Lee's conjecture): J.~Lin and L.~Zhang~\cite{LinZhang2022} proved $\|A+B\|_2 \le \sqrt{(1+\sqrt{2})/2}\,\||A|+|B|\|_2$ via Frobenius matrix-angle inequalities; T.~Zhang~\cite{Zhang2025} gave a streamlined proof of the linear $m = 2$ case via the matrix Cauchy-Schwarz inequality; and Q.~Tang and S.~Zhang~\cite{TangZhang2025} extended the linear case $f(t) = t$ to $m$ summands with sharp constant $\sqrt{(1+\sqrt{m})/2}$. In our framework, Proposition~\ref{prop:m-bound} at $r = 0$ recovers this linear $m$-summand bound as a direct by-product of the Cauchy-Schwarz and AM-GM step. By contrast, none of~\cite{LinZhang2022,Zhang2025,TangZhang2025} treats general nonnegative concave functions $f$ or the $\min(m, n)$ dimension-sharp regime; the general concave-function conjecture~\eqref{eq:lee-conjecture} of Lee~\cite{Lee2012} and Audenaert and Kittaneh~\cite{AudenaertKittaneh2012} (Section~2, Problem~1, Eq.~(Fc)), together with its behavior across arbitrary $(m, n)$ and infinite-dimensional Hilbert-Schmidt spaces, has remained open.
 
 In this paper we resolve~\eqref{eq:lee-conjecture} completely across all dimensions $n \ge 1$, all summand counts $m \ge 1$, and all nonnegative concave functions $f : [0,\infty) \to [0,\infty)$ (including discontinuous concave functions with a jump at $0$). Moreover, we show that the exact sharp finite-dimensional constant depends symmetrically on $\min(m, n)$ rather than on $m$ alone, and that the summand-sharp bound extends directly to infinite-dimensional Hilbert-Schmidt operators.
 
@@ -92,10 +92,10 @@ Let $n \ge 1$ and $m \ge 1$ be integers, let $A_1, \dots, A_m \in \M$, and let $
 For every pair $(m, n) \in \N^2$, the constant $\kappa_{m,n} := \sqrt{(1 + \sqrt{\min(m, n)})/2}$ is sharp, even when all $m$ summands $A_1, \dots, A_m$ are required to be nonzero.
 \end{theorem}
 
-Setting $m = 2$ in Theorem~\ref{thm:main} proves the full concave-function conjecture~\eqref{eq:lee-conjecture} of Lee~\cite{Lee2012} and Audenaert and Kittaneh~\cite{AudenaertKittaneh2012} (Problem~1, Eq.~(Fc)). Setting $m > n$ strictly improves the linear $m$-summand constant $\sqrt{(1+\sqrt{m})/2}$ of~\cite{TangZhang2025} to the dimension-sharp constant $\sqrt{(1+\sqrt{n})/2}$, which is independent of $m$. (Note also that for linear $f(t) = t$ in dimension $n = 2$, the elementary factorization $\|A\|_2^2 \le \|P\|_\infty \Tr(P) \le \frac{1+\sqrt{n}}{2}\|P\|_2^2$ in Proposition~\ref{prop:n-bound} already recovers the $2 \times 2$ linear inequality in two lines.) Passing to partial sums gives an $m$-uniform series bound, while the dimension-free structure of Proposition~\ref{prop:m-bound} extends directly to infinite-dimensional Hilbert-Schmidt spaces.
+Setting $m = 2$ in Theorem~\ref{thm:main} proves the full concave-function conjecture~\eqref{eq:lee-conjecture} of Lee~\cite{Lee2012} and Audenaert and Kittaneh~\cite{AudenaertKittaneh2012} (Section~2, Problem~1, Eq.~(Fc)). Setting $m > n$ strictly improves the linear $m$-summand constant $\sqrt{(1+\sqrt{m})/2}$ of~\cite{TangZhang2025} to the dimension-sharp constant $\sqrt{(1+\sqrt{n})/2}$, which is independent of $m$. (Note also that for linear $f(t) = t$ in dimension $n = 2$, the elementary factorization $\|\sum_{k=1}^m A_k\|_2^2 \le \|P\|_\infty \Tr(P) \le \frac{1+\sqrt{n}}{2}\|P\|_2^2$ in Proposition~\ref{prop:n-bound} already recovers the $2 \times 2$ linear inequality in two lines.) Passing to partial sums gives an $m$-uniform series bound, while the dimension-free structure of Proposition~\ref{prop:m-bound} extends directly to infinite-dimensional Hilbert-Schmidt spaces.
 
 \begin{corollary}[Uniform Bound for Convergent Matrix Series]\label{cor:series}
-Let $n \ge 1$, let $f : [0,\infty) \to [0,\infty)$ be nonnegative and concave, and let $(A_k)_{k=1}^\infty \subset \M$ satisfy $\sum_{k=1}^\infty \|A_k\|_2 < \infty$ and $\sum_{k=1}^\infty \|f(|A_k|)\|_2 < \infty$. Then
+Let $n \ge 1$, let $f : [0,\infty) \to [0,\infty)$ be nonnegative and concave, and let $(A_k)_{k=1}^\infty \subset \M$ satisfy $\sum_{k=1}^\infty \|A_k\|_2 < \infty$ and $\sum_{k=1}^\infty \|f(|A_k|)\|_2 < \infty$ (note that the latter summability condition forces $f(0) = 0$, and forces finitely many nonzero $A_k$ whenever $f(0^+) > 0$). Then
 \[
 \left\| f\!\left(\left|\sum_{k=1}^\infty A_k\right|\right) \right\|_2
 \;\le\;
@@ -157,8 +157,8 @@ Let $m, n \ge 2$ and let $f : [0,\infty) \to [0,\infty)$ be concave with $f \not
 \;=\;
 \sqrt{\frac{1 + \sqrt{\min(m, n)}}{2}}.
 \]
-\item[(b)] This supremum is attained by a nonzero tuple $(A_1, \dots, A_m)$ if and only if there exists $\delta > 0$ such that $f(t) = f'_+(0)\,t$ on $[0, \delta]$ (for example, $f(t) = \min(t, a)$ with $a > 0$, which attains $\kappa_{m,n}$ on every linear extremal scaled to $M_{\max} \le a$).
-\item[(c)] Conversely, if $f(0) > 0$ (for example, $f(t) = a + b t$ with $a, b > 0$) or if $f$ is not linear on $[0, \delta]$ for any $\delta > 0$ (for example, any strictly concave function with $f(0) = 0 < f'_+(0) < \infty$, such as $\log(1+t)$, $t/(1+t)$, $1 - e^{-t}$, or $\arctan t$), then the supremum $\kappa_{m,n}$ is strictly unattained by every nonzero tuple.
+\item[(b)] The bound $\kappa_{m,n}$ in~\eqref{eq:main} is attained by a nonzero tuple $(A_1, \dots, A_m)$ if and only if there exist $\delta > 0$ and $c > 0$ such that $f(t) = c t$ on $[0, \delta]$ (equivalently $f(0) = 0$, $0 < f'_+(0) < \infty$, and $f(t) = f'_+(0)\,t$ on $[0, \delta]$, as for $f(t) = \min(t, a)$ with $a > 0$, which attains $\kappa_{m,n}$ on every linear extremal scaled to $M_{\max} \le a$).
+\item[(c)] If $f(0) > 0$ or if $f$ is not linear on $[0, \delta]$ for any $\delta > 0$, then $\|f(|\sum_{k=1}^m A_k|)\|_2 < \kappa_{m,n}\|\sum_{k=1}^m f(|A_k|)\|_2$ strictly for every nonzero tuple $(A_1, \dots, A_m)$. In particular, whenever $f$ also satisfies the hypotheses of~(a) (for example, $f(t) = a + b t$ with $a, b > 0$, or any strictly concave function with $f(0) = 0 < f'_+(0) < \infty$, such as $\log(1+t)$, $t/(1+t)$, $1 - e^{-t}$, or $\arctan t$), the supremum $\kappa_{m,n}$ is strictly unattained.
 \end{enumerate}
 \end{corollary}
 
@@ -185,7 +185,7 @@ In particular, at $p = 2$, $c_2(t^\alpha, m, n) = 1$ for all $\alpha \in (0, 1/2
 \end{theorem}
 
 \begin{openproblem}[Exact Power-Function Threshold]\label{prob:threshold}
-For each $p > 1$ and $m, n \ge 2$, determine the exact threshold $\alpha^*(p) := \sup\{\alpha \in (0, 1] : c_p(t^\alpha, m, n) = 1\}$. By Theorem~\ref{thm:power}, $\alpha^*(p) \in [1/p,\, 2/(p+1)]$ (in particular $\alpha^*(2) \in [1/2, 2/3]$).
+For each $p > 1$ and $m, n \ge 2$, determine the exact threshold $\alpha^*(p; m, n) := \sup\{\alpha \in (0, 1] : c_p(t^\alpha, m, n) = 1\}$. By Theorem~\ref{thm:power}, $\alpha^*(p; m, n) \in [1/p,\, 2/(p+1)]$ (in particular $\alpha^*(2; m, n) \in [1/2, 2/3]$).
 \end{openproblem}
 
 \section{Single-Integral Representation and Cauchy-Schwarz Reduction}
@@ -582,9 +582,13 @@ Let $S_M := \sum_{k=1}^M A_k$ and $T_M := \sum_{k=1}^M f(|A_k|)$, which converge
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:hs}]
-For $m = 1$, \eqref{eq:hs} is an identity; assume $m \ge 2$. First observe that for every $a > 0$, because each $A_k \in \HS$ is compact, the spectral projection $E_k(a) := \mathbf{1}_{|A_k| > a}$ has \emph{finite rank}. Hence $W(a) := \sum_{k=1}^m \ran(E_k(a))$ is a finite-dimensional subspace of $\Hilb$ with $r(a) := \dim W(a) < \infty$, and $P_W(a)$ is a finite-rank orthogonal projection with complement $P_S(a) := I_\Hilb - P_W(a)$. Writing $A_k = U_k |A_k|$ with partial isometry $U_k$ ($U_k^* U_k = \mathbf{1}_{|A_k| > 0}$) and setting $P_k := \min(|A_k|, I_\Hilb) \in \HS$ and $\widetilde{P}_k := P_k - E_k(1) \in \HS$, every operator $\widetilde{G}_k = P_W \widetilde{P}_k P_W$, $B_k = P_W \widetilde{P}_k P_S$, $C_k = P_S \widetilde{P}_k P_S$, and $X_k = U_k \widetilde{P}_k P_S$ is Hilbert-Schmidt, while $\widetilde{G}_k$ acts on the finite-dimensional space $W(1)$ so $\Tr(\widetilde{G}_k) < \infty$. In the proof of Lemma~\ref{lem:truncation}, expanding $H = |\sum_{k=1}^m A_k|^2 \in \mathcal{S}_1(\Hilb)$ in a countable orthonormal eigenbasis of $\Hilb$ gives $\Tr(\min(H, I_\Hilb)) \le r(1) + \|X\|_2^2$ by Tonelli's theorem. Every step of Proposition~\ref{prop:m-bound} uses only Hilbert-Schmidt inner products, trace cyclicity on $\HS$, the inequality $\|U_j \widetilde{P}_j U_j^*\|_2 \le \|\widetilde{P}_j\|_2$ (for partial isometries $U_j$), and the finite-dimensional eigenvalue identity~\eqref{eq:m-sos} on $W(1)$. Thus~\eqref{eq:m-kink}, and by scaling~\eqref{eq:kink-scaled} and~\eqref{eq:linear-from-kink}, hold on $\HS$ with $\Gamma = \frac{1+\sqrt{m}}{2}$.
+For $m = 1$, \eqref{eq:hs} is an identity; assume $m \ge 2$. First observe that for every $a > 0$, because each $A_k \in \HS$ is compact, the spectral projection $E_k(a) := \mathbf{1}_{|A_k| > a}$ has \emph{finite rank}. Hence $W(a) := \sum_{k=1}^m \ran(E_k(a))$ is a finite-dimensional subspace of $\Hilb$ with $r(a) := \dim W(a) < \infty$, and $P_W(a)$ is a finite-rank orthogonal projection with complement $P_S(a) := I_\Hilb - P_W(a)$. Writing the polar decomposition $A_k = U_k |A_k|$ with partial isometry $U_k$ ($U_k^* U_k = \mathbf{1}_{|A_k| > 0}$) and setting $P_k := \min(|A_k|, I_\Hilb)$ and $\widetilde{P}_k := P_k - E_k(1)$, we have $0 \le \widetilde{P}_k \le P_k \le |A_k| \in \HS$, so $P_k, \widetilde{P}_k \in \HS$ and $\widetilde{P}_k^{1/2} \in \mathcal{S}_4(\Hilb)$.
 
-Next apply Lemma~\ref{lem:representation} to $f$ with $h(0) = f(0)^2 = 0$. If $c_0 = f(0^+)^2 > 0$, then $f(|A_k|) \in \HS$ forces each $A_k$ to have finite rank (each nonzero singular value contributes at least $c_0$ to $\|f(|A_k|)\|_2^2$), so~\eqref{eq:indicator-bound} holds unchanged. Expanding $|A_j|$ and $|A_k|$ in countable orthonormal eigenbases of $\Hilb$ (including $\ker |A_j|$ and $\ker |A_k|$, which contribute $0$ since $f(0) = 0$) and applying Tonelli's theorem to the nonnegative double sum and integral yields~\eqref{eq:rhs-decomp} and~\eqref{eq:lhs-decomp} on $\HS$ (with $h(0) = 0$). Comparing term by term gives $f(|\sum_{k=1}^m A_k|) \in \HS$ and~\eqref{eq:hs}.
+Consequently, $B_k := P_W \widetilde{P}_k P_S \in \HS$, $C_k := P_S \widetilde{P}_k P_S \in \HS$, and $X_k := U_k \widetilde{P}_k P_S \in \HS$ all have finite Hilbert-Schmidt norms, and $\widetilde{G}_k := P_W \widetilde{P}_k P_W$ acts on the finite-dimensional space $W(1)$, so $\Tr(\widetilde{G}_k) < \infty$ and $\|B_k\|_2^2 = \Tr(B_k B_k^*) \le \Tr(\widetilde{G}_k) - \|\widetilde{G}_k\|_2^2 < \infty$. Because $\widetilde{P}_j^{1/2}, \widetilde{P}_k^{1/2} \in \mathcal{S}_4(\Hilb)$, both products $Y_{jk} := \widetilde{P}_j^{1/2} U_j^* U_k \widetilde{P}_k^{1/2}$ and $Z_{jk} := \widetilde{P}_k^{1/2} P_S \widetilde{P}_j^{1/2}$ belong to $\HS$. Using trace cyclicity $\Tr(Y Z) = \Tr(Z Y)$ for Hilbert-Schmidt operators and $P_S^2 = P_S$, we obtain the finite identities $\Tr(X_j^* X_k) = \Tr(Y_{jk} Z_{jk})$, $\|Y_{jk}\|_2^2 = \Tr((U_j \widetilde{P}_j U_j^*)(U_k \widetilde{P}_k U_k^*)) \le \|U_j \widetilde{P}_j U_j^*\|_2 \|U_k \widetilde{P}_k U_k^*\|_2 = \|\widetilde{P}_j\|_2 \|\widetilde{P}_k\|_2$ (since $\ran \widetilde{P}_k \subseteq \overline{\ran |A_k|}$ and $U_k$ is isometric on $\overline{\ran |A_k|}$), and $\|Z_{jk}\|_2^2 = \Tr(C_j C_k) < \infty$. Expanding $H := |\sum_{k=1}^m A_k|^2 \in \mathcal{S}_1(\Hilb)$ in a countable orthonormal eigenbasis of $\Hilb$ gives $\Tr(\min(H, I_\Hilb)) \le r(1) + \|X\|_2^2$ by Tonelli's theorem. Repeating the finite AM-GM algebra of Proposition~\ref{prop:m-bound} and applying~\eqref{eq:m-sos} to the $r(1)$ eigenvalues of $G = E + \sum_{k=1}^m \widetilde{G}_k$ on the finite-dimensional space $W(1)$ yields~\eqref{eq:m-kink} on $\HS$, and by scaling yields~\eqref{eq:kink-scaled} for every $a > 0$.
+
+To recover the linear bound~\eqref{eq:linear-from-kink} on $\HS$, let $a \to \infty$ in~\eqref{eq:kink-scaled}: on the left-hand side, for the singular values $(s_j)_{j=1}^\infty$ of $\sum_{k=1}^m A_k$, monotone convergence gives $\sum_j \min(s_j, a)^2 \uparrow \|\sum_{k=1}^m A_k\|_2^2$; on the right-hand side, dominated convergence gives $\||A_k| - \min(|A_k|, a I_\Hilb)\|_2^2 = \sum_j (\sigma_j(A_k) - a)_+^2 \to 0$ for each $k$, so $\sum_{k=1}^m \min(|A_k|, a I_\Hilb) \to \sum_{k=1}^m |A_k|$ in $\HS$.
+
+Finally, apply Lemma~\ref{lem:representation} to $f$ with $h(0) = f(0)^2 = 0$. If $c_0 = f(0^+)^2 > 0$, then $f(|A_k|) \in \HS$ forces each $A_k$ to have finite rank (each nonzero singular value contributes at least $c_0$ to $\|f(|A_k|)\|_2^2$), so~\eqref{eq:indicator-bound} holds unchanged. Expanding $|A_j|$ and $|A_k|$ in countable orthonormal eigenbases of $\Hilb$ (where $\ker |A_j|$ and $\ker |A_k|$ contribute $0$ because $f(0) = 0$) and applying Tonelli's theorem to the nonnegative double sum and integral yields~\eqref{eq:rhs-decomp} and~\eqref{eq:lhs-decomp} on $\HS$ (with $h(0) = 0$). Comparing term by term gives $f(|\sum_{k=1}^m A_k|) \in \HS$ and~\eqref{eq:hs}.
 \end{proof}
 
 \section{Complete Equality Characterization and Unattained Sharpness}
@@ -634,7 +638,7 @@ Here $c = 0$ would imply $f(M_{\max}) = 0$, which together with $f(0) = 0$, nonn
 \item AM-GM equality for every $j \ne k$ at $\tau = (\sqrt{m}+1)^{-1}$, which holds iff $\Tr(|A_j||A_k|) = \tau^2 \|A_j\|_2 \|A_k\|_2 = \alpha^2 (\sqrt{m}+1)^{-2}$;
 \item Cauchy-Schwarz equality $\operatorname{Re}\Tr(A_j^* A_k) = \sqrt{\|A_j\|_2 \|A_k\|_2 \Tr(|A_j||A_k|)} = \alpha^2(\sqrt{m}+1)^{-1}$ for all $j \ne k$.
 \end{itemize}
-In particular, equality in $\Tr((U_j |A_j| U_j^*)(U_k |A_k| U_k^*)) \le \|A_j\|_2 \|A_k\|_2$ forces $U_j |A_j| U_j^* = |A_j^*|$ to be proportional (hence equal, since $\|A_j^*\|_2 = \alpha$) for all $j$. Conversely, if the stated trace conditions hold, direct expansion gives $\|\sum A_k\|_2^2 = m\sqrt{m}\,\alpha^2$ and $\|\sum |A_k|\|_2^2 = \frac{2m\sqrt{m}}{\sqrt{m}+1}\alpha^2$, yielding exact ratio $\frac{1+\sqrt{m}}{2}$.
+In particular, setting $Y_1 := |A_j|^{1/2} U_j^* U_k |A_k|^{1/2}$ and $Y_2 := |A_k|^{1/2}|A_j|^{1/2}$, we have $\|Y_2\|_2^2 = \Tr(|A_j||A_k|) = \tau^2 \alpha^2$, so $\tau\alpha^2 = \operatorname{Re}\Tr(A_j^* A_k) = \operatorname{Re}\Tr(Y_1 Y_2) \le \|Y_1\|_2 \|Y_2\|_2 = \|Y_1\|_2 \tau\alpha$ yields $\|Y_1\|_2 \ge \alpha$; combining this with $\|Y_1\|_2^2 = \Tr(|A_j^*||A_k^*|) \le \|A_j^*\|_2 \|A_k^*\|_2 = \alpha^2$ forces equality in Cauchy-Schwarz for the positive semidefinite matrices $|A_j^*|$ and $|A_k^*|$ of equal Frobenius norm $\alpha$, whence $|A_1^*| = \dots = |A_m^*|$. Conversely, if the stated trace conditions hold, direct expansion gives $\|\sum A_k\|_2^2 = m\sqrt{m}\,\alpha^2$ and $\|\sum |A_k|\|_2^2 = \frac{2m\sqrt{m}}{\sqrt{m}+1}\alpha^2$, yielding exact ratio $\frac{1+\sqrt{m}}{2}$.
 
 \emph{Case $m \ge n$.} Tracing Proposition~\ref{prop:n-bound} from $\|X\|_2^2 = \|R L\|_2^2$ directly, equality holds if and only if both~\eqref{eq:n-sos-r0} and~\eqref{eq:RL-bound} are equalities. By~\eqref{eq:n-sos-r0}, the eigenvalues of $P = \sum_{k=1}^m |A_k|$ must be $\mu_1 > 0$ (multiplicity~$1$) and $\mu_2 = \dots = \mu_n = \frac{\mu_1}{1+\sqrt{n}}$ (multiplicity~$n-1$). Letting $w \in \C^n$ be the unit eigenvector of $P$ for the simple top eigenvalue $\mu_1$, we have $P = \mu_1 |w\rangle\langle w| + \frac{\mu_1}{1+\sqrt{n}}(I_n - |w\rangle\langle w|)$ and $\Tr(P) = \sqrt{n}\,\mu_1$.
 
@@ -660,7 +664,7 @@ while $\|P\|_2^2 = \mu_1^2 + (n-1)\frac{\mu_1^2}{(1+\sqrt{n})^2} = \frac{2\sqrt{
 \begin{proof}[Proof of Corollary~\ref{cor:unattained}]
 Let $(A_1, \dots, A_m)$ be the nonzero linear extremal tuple from the proof of Theorem~\ref{thm:main}, attaining $\|\sum A_k\|_2^2 = \kappa_{m,n}^2 \|\sum |A_k|\|_2^2$. For~(a), if $f(0) = 0$ and $0 < f'_+(0) < \infty$, then $\varepsilon^{-1} f(\varepsilon t) \to f'_+(0)\,t$ as $\varepsilon \downarrow 0$ for every $t \ge 0$, so evaluating~\eqref{eq:main} on $(\varepsilon A_1, \dots, \varepsilon A_m)$ and letting $\varepsilon \downarrow 0$ yields $\kappa_{m,n}$. Likewise, if $f'_\infty = \lim_{t \to \infty} f(t)/t > 0$, then $R^{-1} f(R t) \to f'_\infty t$ as $R \to \infty$, so evaluating on $(R A_1, \dots, R A_m)$ and letting $R \to \infty$ again yields $\kappa_{m,n}$.
 
-For~(b), by Theorem~\ref{thm:equality}(i), equality holds on a nonzero tuple (which has $M_{\max} > 0$) if and only if $f(t) = c t$ on $[0, M_{\max}]$ for some $c > 0$; since $c = f'_+(0)$, this is possible if and only if $f(t) = f'_+(0)\,t$ on $[0, \delta]$ for some $\delta > 0$ (in which case scaling the linear extremal tuple to $M_{\max} \le \delta$ attains equality). Part~(c) is the negation of~(b).
+For~(b), by Theorem~\ref{thm:equality}(i), equality in~\eqref{eq:main} holds on a nonzero tuple (which has $M_{\max} > 0$) if and only if $f(t) = c t$ on $[0, M_{\max}]$ for some $c > 0$; this occurs for some nonzero tuple if and only if $f(t) = c t$ on $[0, \delta]$ for some $\delta > 0$ and $c > 0$ (in which case $c = f'_+(0)$ and scaling the linear extremal tuple to $M_{\max} \le \delta$ attains equality). For~(c), if $f(0) > 0$ or $f$ is not linear on $[0, \delta]$ for any $\delta > 0$, then~(b) fails and hence strict inequality holds in~\eqref{eq:main} for every nonzero tuple; combining this with~(a) shows that $\kappa_{m,n}$ is a strictly unattained supremum whenever the hypotheses of~(a) also hold.
 \end{proof}
 
 \section{Power-Function Dichotomy in Schatten \texorpdfstring{$p$}{p}-Norms}
@@ -739,11 +743,11 @@ Table~\ref{tab:witnesses} records three explicit rational $2 \times 2$ rank-one 
 \begin{table}[ht]
 \centering
 \footnotesize
-\caption{Certified Pythagorean rational witnesses establishing $c_2(t^\alpha, 2, 2) > 1$ strictly.}
+\caption{Certified Pythagorean rational witnesses establishing $c_2(t^\alpha, 2, 2) > 1$ strictly. The last two columns report the certified lower margin $\||A+B|^\alpha\|_2^2 - \||A|^\alpha+|B|^\alpha\|_2^2$ and the 10-digit squared-norm ratio $\||A+B|^\alpha\|_2^2 / \||A|^\alpha+|B|^\alpha\|_2^2$.}
 \label{tab:witnesses}
 \begin{tabular}{@{}cccccc@{}}
 \toprule
-$\alpha$ & $\rho$ & $(\eta_1, \sqrt{1-\eta_1^2})$ & $(\eta_2, \sqrt{1-\eta_2^2})$ & Certified lower margin & Ratio (10 digits) \\
+$\alpha$ & $\rho$ & $(\eta_1, \sqrt{1-\eta_1^2})$ & $(\eta_2, \sqrt{1-\eta_2^2})$ & Squared-norm margin & Squared-norm ratio \\
 \midrule
 $3/4$ & $(1/3)^4 = 1/81$ & $(4/5, 3/5)$ & $(19/181, 180/181)$ & $> 7/10^5$ & $1.0000714944$ \\
 $4/5$ & $(2/3)^5 = 32/243$ & $(4/5, 3/5)$ & $(11/61, 60/61)$ & $> 37/10^4$ & $1.0035666390$ \\
@@ -793,10 +797,10 @@ K.~M.~R. Audenaert and F.~Kittaneh,
 \emph{Problems and conjectures in matrix and operator inequalities},
 arXiv:1201.5232 [math.FA] (2012).
 
-\bibitem{Bourin2009}
+\bibitem{Bourin2010}
 J.-C. Bourin,
-\emph{Matrix subadditivity inequalities and block-matrices},
-Internat. J. Math. \textbf{20} (2009), 679-691.
+\emph{A matrix subadditivity inequality for symmetric norms},
+Proc. Amer. Math. Soc. \textbf{138} (2010), 495-504.
 
 \bibitem{BourinUchiyama2007}
 J.-C. Bourin and M.~Uchiyama,
